@@ -34,5 +34,6 @@ function scr_player_state_hurt_step()
         stateSwitch(PlayerStates.NORMAL, "land")
         return
     }
+	
     return;
 }

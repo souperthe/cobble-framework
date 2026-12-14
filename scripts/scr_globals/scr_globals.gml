@@ -23,6 +23,8 @@ function scr_globals()
     global.levelTimeStart = 0
     
     global.hitstunShake = 4
+	global.hitstunTime = 4
+	
     global.soundBlockBreak = -4
     
     global.roomStartX = 0

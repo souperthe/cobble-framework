@@ -8,6 +8,7 @@ function scr_player_state_hitstun_enter(enterMessage)
 /// @self obj_player
 function scr_player_state_hitstun_exit()
 {
+	obj_camera.lock = false
     return;
 }
 
@@ -24,11 +25,19 @@ function scr_player_state_hitstun_step()
         velocityY = tauntVelocityY
         x = hitstunX
         y = hitstunY
+		obj_camera.lock = false
         return
     }
     
     velocityX = 0
     velocityY = 0
+	
+	var indexLast = image_number - 1;
+
+	if (image_index >= indexLast) {
+	    image_index = indexLast;
+	    image_speed = 0;
+	}
     
     x = hitstunX + random_range(-global.hitstunShake, global.hitstunShake )
     y = hitstunY + random_range(-global.hitstunShake, global.hitstunShake )
