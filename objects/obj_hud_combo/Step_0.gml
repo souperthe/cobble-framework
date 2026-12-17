@@ -1,3 +1,6 @@
+if !obj_pacer.tick
+    exit
+
 comboPositionX = wave(-5, 5, 2, 20)
 comboFillIndex += 0.35;
 

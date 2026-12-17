@@ -1,3 +1,6 @@
+if !obj_pacer.tick
+    exit
+
 if sprite_index != spriteClose
 {
     exit

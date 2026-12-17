@@ -1,3 +1,6 @@
+if !obj_pacer.tick
+    exit
+
 var realX = (x - sprite_xoffset)
 var realY = (y - sprite_yoffset)
 

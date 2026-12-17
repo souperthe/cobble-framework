@@ -1,3 +1,6 @@
+if !obj_pacer.tick
+    exit
+
 var collectCurrent = global.collect
 var collectSubtraction = 0
 

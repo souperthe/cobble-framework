@@ -1,3 +1,6 @@
+if !obj_pacer.tick
+    exit
+
 if image_alpha != 1
     exit
 

@@ -1,3 +1,6 @@
+if !obj_pacer.tick
+    exit
+
 var camera = view_camera[0]
 var windowWidth = window_get_width()
 var windowHeight = window_get_height()

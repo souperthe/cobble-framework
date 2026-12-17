@@ -1,3 +1,6 @@
+if !obj_pacer.tick
+    exit
+
 if !instance_exists(baddieInstance)
 {
     instance_destroy()

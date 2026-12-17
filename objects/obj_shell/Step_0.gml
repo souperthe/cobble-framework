@@ -258,7 +258,8 @@ if (!isOpen) {
 	
 	// Updating scrolling
 	var lerpValue = (scrollSmoothness == 0) ? 1 : self._remap(scrollSmoothness, 1, 0, 0.08, 0.4);
-	scrollPosition = lerp(scrollPosition, targetScrollPosition, lerpValue);
+	if obj_pacer.tick
+		scrollPosition = lerp(scrollPosition, targetScrollPosition, lerpValue);
 	scrollPosition = clamp(scrollPosition, 0, maxScrollPosition)
 	if (scrollPosition == 0 || scrollPosition == maxScrollPosition) {
 		targetScrollPosition = clamp(targetScrollPosition, 0, maxScrollPosition);

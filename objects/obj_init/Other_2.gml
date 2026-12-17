@@ -30,8 +30,10 @@ onAudioGroupsLoaded = function()
         obj_afterimage_manager,
         obj_parrallax,
         obj_pause,
+		obj_streaming,
         obj_temp_emitters,
         obj_controllerwatcher,
+		obj_pacer,
         obj_shell
     ]
     

@@ -1,3 +1,6 @@
+if !obj_pacer.tick
+    exit
+
 var pauseOverlayAlphaTarget = 0
 var pauseStep = 0.1
 

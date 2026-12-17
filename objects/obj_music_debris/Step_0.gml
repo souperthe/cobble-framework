@@ -1,3 +1,6 @@
+if !obj_pacer.tick
+    exit
+
 for (var index = 0; index < array_length(sounds); index++)
 {
     var sound = sounds[index]

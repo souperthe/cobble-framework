@@ -1,3 +1,6 @@
+if !obj_pacer.tick
+    exit
+
 drawing = place_meeting(x, y, obj_player);
 
 if (!drawing)

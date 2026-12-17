@@ -1,3 +1,6 @@
+if !obj_pacer.tick
+    exit
+
 staticIndex += 0.35 * staticDirection
 global.comboTimePause = 1
 

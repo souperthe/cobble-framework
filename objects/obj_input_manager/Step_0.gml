@@ -21,10 +21,17 @@ for (var index = 0; index < inputLibraryNamesLength; index++)
     var releasedKeyboard = keyboard_check_array(inputKeys, keyboard_check_released)
     var releasedGamepad = gamepad_check_array(inputIndex, inputButtons, gamepad_button_check_ext_released)
     
+    inputData.pressedLatch = inputData.pressedLatch || pressedKeyboard || pressedGamepad
+    inputData.releasedLatch = inputData.releasedLatch || releasedKeyboard || releasedGamepad
+    
+    if !obj_pacer.tick
+        continue;
     
     inputData.held = heldKeyboard || heldGamepad
-    inputData.pressed = pressedKeyboard || pressedGamepad
-    inputData.released = releasedKeyboard || releasedGamepad
+    inputData.pressed = inputData.pressedLatch
+    inputData.released = inputData.releasedLatch
+    inputData.pressedLatch = false
+    inputData.releasedLatch = false
     
     if inputData.pressed
         inputData.signalPressed.fire()

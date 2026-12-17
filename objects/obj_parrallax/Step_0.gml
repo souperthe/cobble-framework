@@ -1,3 +1,6 @@
+if !obj_pacer.tick
+    exit
+
 var camera = view_camera[0]
 var cameraX = camera_get_view_x(camera)
 var cameraY = camera_get_view_y(camera)

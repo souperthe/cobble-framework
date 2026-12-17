@@ -1,3 +1,6 @@
+if !obj_pacer.tick
+    exit
+
  audio_emitter_position(emitter, x, y, 0)
 
 

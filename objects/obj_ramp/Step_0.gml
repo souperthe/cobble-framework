@@ -1,3 +1,6 @@
+if !obj_pacer.tick
+    exit
+
 var touchOffsetY = 16
 var touchingPlayer = instance_place(x, y - touchOffsetY, obj_player)
 

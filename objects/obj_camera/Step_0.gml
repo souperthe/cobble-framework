@@ -1,4 +1,5 @@
-
+if !obj_pacer.tick
+    exit
 
 var viewCamera = view_camera[0];
 var viewWidth = camera_get_view_width(viewCamera);

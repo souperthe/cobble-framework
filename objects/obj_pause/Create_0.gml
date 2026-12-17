@@ -188,6 +188,8 @@ pauseEnter = function()
     instance_activate_object(obj_screensizer)
     instance_activate_object(obj_controllerwatcher)
     instance_activate_object(obj_music_debris)
+	instance_activate_object(obj_shell)
+	instance_activate_object(obj_pacer)
     
     
     audio_pause_all()

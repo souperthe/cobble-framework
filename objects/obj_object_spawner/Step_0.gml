@@ -1,3 +1,6 @@
+if !obj_pacer.tick
+    exit
+
 event_inherited()
 
 

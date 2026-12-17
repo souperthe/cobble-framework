@@ -1,3 +1,6 @@
+if !obj_pacer.tick
+    exit
+
 var playerKey = string(other.id)
 
 if array_contains(playerStateBlacklist, other.stateCurrentEnum)

@@ -1,4 +1,5 @@
-
+if !obj_pacer.tick
+    exit
 
 with (obj_player)
 {

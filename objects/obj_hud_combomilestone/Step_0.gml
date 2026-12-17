@@ -1,3 +1,6 @@
+if !obj_pacer.tick
+    exit
+
 titleIndex += 0.35;
 
 if (titleIndex >= 2)

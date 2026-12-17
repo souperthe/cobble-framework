@@ -6,6 +6,8 @@ function InputData(targetKeys, targetButtons = [], targetIndex = 0) constructor
     pressed = false
     held = false
     released = false
+    pressedLatch = false
+    releasedLatch = false
     keys = targetKeys
     buttons = targetButtons
     buttonIndex = targetIndex

@@ -1,3 +1,6 @@
+if !obj_pacer.tick
+    exit
+
 playerTouching = other
 
 if !playerCanEnter(other)

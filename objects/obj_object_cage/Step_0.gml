@@ -1,3 +1,5 @@
+if !obj_pacer.tick
+    exit
 
 helpIndex += 0.35
 
