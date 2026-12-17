@@ -11,6 +11,20 @@ afterimageAlarm[0] = scr_afterimage_alarm_zero
 afterimageAlarm[1] = scr_afterimage_alarm_one
 afterimageAlarm[2] = scr_afterimage_alarm_two
 
+afterimageShaderCurrent = undefined
+
+afterimageDrawAll = function()
+{
+    afterimageShaderCurrent = undefined
+    afterimageFunctionLoop(afterimageDraw)
+    
+    if afterimageShaderCurrent != undefined
+        shader_reset()
+    
+    afterimageShaderCurrent = undefined
+    return
+}
+
 
 
 afterimageFunctionLoop = function(targetFunction)
@@ -59,15 +73,23 @@ afterimageDraw = function(afterImage)
     if !afterImage.render
         return
     
+    if afterImage.shader != afterimageShaderCurrent
+    {
+        if afterImage.shader == undefined
+            shader_reset()
+        else
+            shader_set(afterImage.shader)
+        
+        afterimageShaderCurrent = afterImage.shader
+    }
+    
     if afterImage.shader != undefined
     {
-        shader_set(afterImage.shader)
-        
         if afterImage.shader == global.shaderPalette
         {
             pal_swap_set(afterImage.object.paletteSprite, afterImage.object.paletteIndex)
         }
-        else if afterImage.shader = global.shaderAfterimageColor
+        else if afterImage.shader == global.shaderAfterimageColor
         {
             shader_set_uniform_f(global.shaderAfterimageColorRed, afterImage.colorRed) 
             shader_set_uniform_f(global.shaderAfterimageColorGreen, afterImage.colorGreen)
@@ -83,17 +105,14 @@ afterimageDraw = function(afterImage)
     draw_sprite_ext(
         afterImage.sprite, 
         afterImage.frame, 
-        afterImage.x, 
-        afterImage.y, 
+        obj_pacer.tickLerp(afterImage.previousX, afterImage.x), 
+        obj_pacer.tickLerp(afterImage.previousY, afterImage.y), 
         afterImage.scaleX, 
         afterImage.scaleY,
         0,
         afterImage.blend,
         afterImage.alpha
     )
-    
-    if afterImage.shader != undefined
-        shader_reset()
     
     gpu_set_depth(depthOld)
     

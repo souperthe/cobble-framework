@@ -9,6 +9,9 @@ function Debris(targetSpriteIndex) constructor
     spriteHeight = sprite_get_height(spriteIndex)
     x = 0
     y = 0
+    previousX = 0
+    previousY = 0
+    previousAngle = 0
     velocityX = 0
     velocityY = 0
     angle = random_range(1, 270)
@@ -28,6 +31,9 @@ function scr_debris_create(targetX, targetY, targetSprite)
     var debrisNew = new Debris(targetSprite)
     debrisNew.x = targetX
     debrisNew.y = targetY
+    debrisNew.previousX = targetX
+    debrisNew.previousY = targetY
+    debrisNew.previousAngle = debrisNew.angle
     
     array_push(debrisManager.debrisActive, debrisNew)
     

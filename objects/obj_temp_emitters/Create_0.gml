@@ -3,11 +3,11 @@ tempEmitters = []
 tempEmitterLoop = function(targetFunction)
 {
     
-    for (var index = 0; index < array_length(tempEmitters); index++)
+    for (var index = array_length(tempEmitters) - 1; index >= 0; index--)
     {
-        var tempEmitter = array_get(tempEmitters, index)
+        var tempEmitter = tempEmitters[index]
         
-        targetFunction(tempEmitter)
+        targetFunction(tempEmitter, index)
         continue
     }
     
@@ -15,16 +15,14 @@ tempEmitterLoop = function(targetFunction)
 }
 
 
-tempEmitterRoomStart = function(tempEmitter)
+tempEmitterRoomStart = function(tempEmitter, tempEmitterIndex)
 {
-    var tempEmitterIndex = array_get_index(tempEmitters, tempEmitter)
-    
     audio_emitter_free(tempEmitter.emitter)
     array_delete(tempEmitters, tempEmitterIndex, 1)
     return
 }
 
-tempEmitterStep = function(tempEmitter)
+tempEmitterStep = function(tempEmitter, tempEmitterIndex)
 {
     var soundPlaying = audio_is_playing(tempEmitter.sound)
     
@@ -35,8 +33,6 @@ tempEmitterStep = function(tempEmitter)
     {
         return
     }
-    
-    var tempEmitterIndex = array_get_index(tempEmitters, tempEmitter)
     
     audio_emitter_free(tempEmitter.emitter)
     array_delete(tempEmitters, tempEmitterIndex, 1)

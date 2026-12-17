@@ -8,6 +8,8 @@ function AfterImage(targetX, targetY, targetSprite, targetFrame, targetObject, t
 {
     x = targetX
     y = targetY
+    previousX = targetX
+    previousY = targetY
     blend = c_white
     sprite = targetSprite
     frame = targetFrame

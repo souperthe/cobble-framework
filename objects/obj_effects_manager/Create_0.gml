@@ -16,15 +16,24 @@ effectFunctionLoop = function(targetFunction)
     return
 }
 
+effectStepAll = function()
+{
+    for (var index = array_length(effectsActive) - 1; index >= 0; index--)
+        effectStep(effectsActive[index], index)
+    
+    return
+}
+
 /// @param {Struct.Effect} effect
-effectStep = function(effect)
+/// @param {Real} effectIndex
+effectStep = function(effect, effectIndex)
 {
     var spriteNumber = sprite_get_number(effect.spriteIndex)
     var spriteFrameFloored = floor(effect.spriteFrame)
     
     if spriteFrameFloored >= spriteNumber - 1 && !effect.loops && !effect.persistent
     {
-        effectDelete(effect)
+        array_delete(effectsActive, effectIndex, 1)
     }
     else {
         

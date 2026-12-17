@@ -1,6 +1,8 @@
 /// @param {Struct.AfterImage} afterImage
 function scr_afterimage_step_supertaunt(afterImage)
 {
+    afterImage.previousX = afterImage.x
+    afterImage.previousY = afterImage.y
     afterImage.x += afterImage.stepX
     afterImage.y += afterImage.stepY
     

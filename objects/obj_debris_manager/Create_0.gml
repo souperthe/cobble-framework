@@ -16,11 +16,21 @@ debrisFunctionLoop = function(targetFunction)
     return
 }
 
-/// @param {Struct.Debris} debris
-debrisStep = function(debris)
+debrisStepAll = function()
 {
+    for (var index = array_length(debrisActive) - 1; index >= 0; index--)
+        debrisStep(debrisActive[index], index)
     
-    var debrisIndex = array_get_index(debrisActive, debris)
+    return
+}
+
+/// @param {Struct.Debris} debris
+/// @param {Real} debrisIndex
+debrisStep = function(debris, debrisIndex)
+{
+    debris.previousX = debris.x
+    debris.previousY = debris.y
+    debris.previousAngle = debris.angle
     
     if debris.velocityY < 20
         debris.velocityY += debris.grav
@@ -45,6 +55,10 @@ debrisStep = function(debris)
 /// @param {Struct.Debris} debris
 debrisDraw = function(debris)
 {
-    draw_sprite_ext(debris.spriteIndex, debris.spriteFrame, debris.x, debris.y, 1, 1, debris.angle, c_white, 1)
+    var drawX = obj_pacer.tickLerp(debris.previousX, debris.x)
+    var drawY = obj_pacer.tickLerp(debris.previousY, debris.y)
+    var drawAngle = lerp(debris.previousAngle, debris.angle, obj_pacer.tickAlpha)
+    
+    draw_sprite_ext(debris.spriteIndex, debris.spriteFrame, drawX, drawY, 1, 1, drawAngle, c_white, 1)
     return
 }

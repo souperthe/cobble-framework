@@ -19,18 +19,27 @@ function Signal() constructor
     
     static fire = function()
     {
-        var arguments = array_create(argument_count)
+        static argumentsEmpty = []
+        var arguments = argumentsEmpty
         
-        for (var index = 0; index < argument_count; index++) {
+        if argument_count > 0
+        {
+            arguments = array_create(argument_count)
             
-            arguments[index] = argument[index]
-            
-            continue
+            for (var index = 0; index < argument_count; index++) {
+                
+                arguments[index] = argument[index]
+                
+                continue
+            }
         }
         
         for (var index = array_length(listeners) - 1; index >= 0; index--)
         {
             var listener = listeners[index]
+            
+            if !is_struct(listener.context) && instance_exists(obj_streaming)
+                obj_streaming.streamWake(listener.context)
             
             if !instance_exists(listener.context)
             {

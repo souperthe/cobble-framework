@@ -1,1 +1,1 @@
-afterimageFunctionLoop(afterimageDraw)
+afterimageDrawAll()
