@@ -29,31 +29,31 @@ shader_reset()
 
 
 
-
-var debugData = {
-    "STATE" : stateCurrent.stateName,
-    "SPRITE" : sprite_get_name(sprite_index),
-    "MOVESPEED" : floor(moveSpeed),
-    "VELOCITY X": string_real(floor(velocityX)),
-    "VELOCITY Y": string_real(floor(velocityY))
-}
-var debugString = ""
-var debugDataKeys = struct_get_names(debugData)
-var debugDataKeysLength = array_length(debugDataKeys)
-
-for (var index = 0; index < debugDataKeysLength; index++)
-{
-    var key = debugDataKeys[index]
-    var value = debugData[$ key]
-    var stringKey = string(key)
-    var stringValue = string(value)
-    
-    debugString = debugString + string_upper(stringKey) + " : " + string_upper(stringValue) + "\n"
-    continue
-}
-
-draw_set_font(global.fontSmall)
-draw_set_colour(c_white)
-draw_set_halign(fa_center)
-draw_set_valign(fa_bottom)
-draw_text(x, y - 50, debugString)
+//
+//var debugData = {
+    //"STATE" : stateCurrent.stateName,
+    //"SPRITE" : sprite_get_name(sprite_index),
+    //"MOVESPEED" : floor(moveSpeed),
+    //"VELOCITY X": string_real(floor(velocityX)),
+    //"VELOCITY Y": string_real(floor(velocityY))
+//}
+//var debugString = ""
+//var debugDataKeys = struct_get_names(debugData)
+//var debugDataKeysLength = array_length(debugDataKeys)
+//
+//for (var index = 0; index < debugDataKeysLength; index++)
+//{
+    //var key = debugDataKeys[index]
+    //var value = debugData[$ key]
+    //var stringKey = string(key)
+    //var stringValue = string(value)
+    //
+    //debugString = debugString + string_upper(stringKey) + " : " + string_upper(stringValue) + "\n"
+    //continue
+//}
+//
+//draw_set_font(global.fontSmall)
+//draw_set_colour(c_white)
+//draw_set_halign(fa_center)
+//draw_set_valign(fa_bottom)
+//draw_text(x, y - 50, debugString)
