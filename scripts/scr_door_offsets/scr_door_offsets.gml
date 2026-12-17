@@ -22,7 +22,7 @@ function get_door_offset_y()
         return -global.warpVerticalFlip * 100
     
     if global.warpBox && global.warpBoxDirection == "down"
-        return 32
+        return 24
 
     return -14
 }

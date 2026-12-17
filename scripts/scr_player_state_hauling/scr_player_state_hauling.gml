@@ -12,8 +12,14 @@ function scr_player_state_hauling_enter(enterMessage)
 /// @self obj_player
 function scr_player_state_hauling_exit()
 {
+    static haulingKeepStates = [PlayerStates.PILEDRIVER, PlayerStates.FINISHINGBLOW, PlayerStates.HITSUN]
+    
+    if !array_contains(haulingKeepStates, stateNextEnum)
+        scr_player_drop_baddie(0, -5, 100)
+    
     return;
 }
+
 
 /// @self obj_player
 function scr_player_state_hauling_step()
@@ -34,6 +40,15 @@ function scr_player_state_hauling_step()
         if is_sprite_finished()
             sprite_index = spriteGet("haulingidle")
         
+        return
+    }
+    
+    if grounded && check_input("down", true)
+    {
+        grabbedBaddie.x = x
+        grabbedBaddie.y = y
+        scr_player_drop_baddie(0, 0, 60)
+        stateSwitch(PlayerStates.CROUCH)
         return
     }
     
@@ -90,7 +105,7 @@ function scr_player_state_hauling_step()
     }
     else {
         
-        if sprite_index == spriteGet("haulingjump") && is_sprite_finished()
+        if sprite_index != spriteGet("haulingjump") || is_sprite_finished()
         {
             sprite_index = spriteGet("haulingfall")
         }
@@ -98,6 +113,12 @@ function scr_player_state_hauling_step()
     
     
     scr_player_jump_stop()
+    
+    if !grounded && check_input("down", false)
+    {
+        stateSwitch(PlayerStates.PILEDRIVER, "fromhaul")
+        return
+    }
     
     if check_input("jump", false) && jumpAllow
     {

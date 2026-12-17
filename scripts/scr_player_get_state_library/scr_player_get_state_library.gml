@@ -78,6 +78,7 @@ function scr_player_get_state_library()
     stateRegister(PlayerStates.HURT, "hurt")
     stateRegister(PlayerStates.TRICKJUMP, "trickjump")
     stateRegister(PlayerStates.NOCLIP, "noclip")
+    stateRegister(PlayerStates.CROUCH, "crouch")
     
     return;
 }

@@ -29,6 +29,9 @@ switch global.warpObject
         obj_camera.lock = false
         moveAndCollide = true
         
+        if global.warpBoxDirection == "down"
+            stateSwitch(PlayerStates.CROUCH)
+        
         break
 }
 

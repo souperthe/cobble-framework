@@ -7,6 +7,10 @@ super_sound_oneshot(x, y, sfx_killenemy, 1 + killedPitch)
 
 var deadObject = instance_create_depth(x, y, depth, obj_baddie_dead)
 var deadDirection = sign(x - killedFromX)
+
+if abs(x - killedFromX) < 10
+    deadDirection = 0
+
 deadObject.sprite_index = spriteDead
 deadObject.velocityX = deadDirection * random_range(10, 15)
 obj_camera.shake(6, 6)

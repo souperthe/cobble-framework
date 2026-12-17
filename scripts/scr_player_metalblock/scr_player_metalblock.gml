@@ -2,7 +2,7 @@
 function scr_player_metalblock()
 {
     
-    static metalBlockStates = [PlayerStates.MACH3, PlayerStates.FREEFALL, PlayerStates.NOCLIP]
+    static metalBlockStates = [PlayerStates.MACH3, PlayerStates.FREEFALL, PlayerStates.PILEDRIVER, PlayerStates.NOCLIP]
     
     if !array_contains(metalBlockStates, stateCurrentEnum)
     {
@@ -21,6 +21,13 @@ function scr_player_metalblock()
     {
         
         if freeFallProgress > 10
+            metalBlockDirection = [x, y + velocityY]
+        
+    }
+    else if stateCurrentEnum == PlayerStates.PILEDRIVER
+    {
+        
+        if pileDriverFallTime >= 10 && velocityY > 0
             metalBlockDirection = [x, y + velocityY]
         
     }

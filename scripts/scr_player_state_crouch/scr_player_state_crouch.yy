@@ -1,0 +1,13 @@
+{
+  "$GMScript":"v1",
+  "%Name":"scr_player_state_crouch",
+  "isCompatibility":false,
+  "isDnD":false,
+  "name":"scr_player_state_crouch",
+  "parent":{
+    "name":"Grounded",
+    "path":"folders/Scripts/Player/States/Grounded.yy",
+  },
+  "resourceType":"GMScript",
+  "resourceVersion":"2.0",
+}

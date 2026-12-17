@@ -3,6 +3,7 @@ depth = -10;
 stateLibrary = []
 stateNames = []
 stateCurrentEnum = PlayerStates.UNINITIALIZED
+stateNextEnum = PlayerStates.UNINITIALIZED
 stateCurrent = undefined
 
 scr_player_get_state_library()
@@ -135,6 +136,8 @@ stateSwitch = function(targetState, enterMessage = "")
     {
         return
     }
+    
+    stateNextEnum = targetState
     
     if stateOld != undefined
         script_execute(stateOld.stateExit)

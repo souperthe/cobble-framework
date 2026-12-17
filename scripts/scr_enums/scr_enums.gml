@@ -38,6 +38,7 @@ function scr_enums()
         HURT,
         TRICKJUMP,
         NOCLIP,
+        CROUCH,
         _length
     }
     

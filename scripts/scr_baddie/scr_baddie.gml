@@ -41,6 +41,7 @@ function scr_baddie_create()
     stunY = 0
     
     grabbedBy = obj_player
+    grabbedDepth = depth
     emitter = super_sound_create_emitter()
     
     screamSound = -1
@@ -91,6 +92,7 @@ function scr_baddie_define_states()
     
     return
 }
+
 
 /// @self obj_baddie
 function scr_baddie_step()

@@ -202,6 +202,12 @@ function scr_player_state_normal_step()
     }
     
     
+    if check_input("down", true) && grounded
+    {
+        stateSwitch(PlayerStates.CROUCH)
+        return
+    }
+    
     if check_input("jump", false) && jumpAllow
     {
         stateSwitch(PlayerStates.JUMP, "jump")

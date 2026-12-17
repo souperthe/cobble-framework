@@ -16,7 +16,8 @@ function scr_player_destructibles()
     static destructibleStatesVerical = [
         PlayerStates.SJUMP,
         PlayerStates.WALLCLIMB,
-        PlayerStates.FREEFALL
+        PlayerStates.FREEFALL,
+        PlayerStates.PILEDRIVER
     ]
     
     static destructibleCheckDefault = [0, 0]

@@ -3,6 +3,7 @@ used = false
 
 statesDown = [
     PlayerStates.NORMAL,
+    PlayerStates.CROUCH,
     PlayerStates.FREEFALL, 
     PlayerStates.FREEFALLLAND, 
     PlayerStates.MACHROLL
