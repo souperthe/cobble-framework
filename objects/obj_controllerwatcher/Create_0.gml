@@ -24,6 +24,7 @@ gamepadLost = function(gamepadIndex)
     instance_activate_object(obj_screensizer)
     instance_activate_object(obj_input_manager)
     instance_activate_object(obj_pause)
+    instance_activate_object(obj_pacer)
     
     var inputStart = obj_input_manager.inputGet("start")
     
