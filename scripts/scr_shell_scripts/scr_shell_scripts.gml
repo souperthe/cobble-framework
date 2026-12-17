@@ -49,6 +49,28 @@ function sh_game_fps(args)
 
 function meta_game_fps() {
 	return {
+		description: "sets the games FPS",
+		arguments: ["<Real>"],
+		suggestions: [],
+		argumentDescriptions: [],
+		hidden: false,
+		deferred: false
+	}
+}
+
+function sh_game_speed(args)
+{
+    var speedTarget = args[1]
+    speedTarget = real(speedTarget)
+    
+    var speedValue = speedTarget * 60
+    
+    obj_pacer.tickRate = speedValue
+    return
+}
+
+function meta_game_speed() {
+	return {
 		description: "sets the games speed",
 		arguments: ["<Real>"],
 		suggestions: [],
