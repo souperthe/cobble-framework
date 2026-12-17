@@ -10,7 +10,7 @@ if room != streamRoom
     streamReset()
     
     with (all)
-        __streamEligible = !streamKeepCheck(id)
+        __streamEligible = !other.streamKeepCheck(id)
 }
 
 if instance_exists(obj_pause) && obj_pause.paused
@@ -74,7 +74,7 @@ with (all)
     
     if is_undefined(eligible)
     {
-        eligible = streamIsPhysics(id) && !streamKeepCheck(id)
+        eligible = other.streamIsPhysics(id) && !other.streamKeepCheck(id)
         __streamEligible = eligible
     }
     
