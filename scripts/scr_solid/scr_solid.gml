@@ -6,53 +6,41 @@ function scr_solid(positionX, positionY)
 {
     static instanceList = global.instanceList
     static collidedMap = scr_get_collided_map()
+    static collidables = [obj_slope]
+    static collidablesWithPlatforms = [obj_slope, obj_platform]
     
-    var oldPositionX = x;
-    var oldPositionY = y;
-    var collidables = [obj_solid, obj_slope]
+    if place_meeting(positionX, positionY, obj_solid)
+        return true
+    
+    var oldPositionX = x
+    var oldPositionY = y
+    var checkedCollidables = (positionY > oldPositionY) ? collidablesWithPlatforms : collidables
     
     x = positionX
     y = positionY
     
-    if y > oldPositionY
-        array_push(collidables, obj_platform)
+    var collisions = instance_place_list(x, y, checkedCollidables, instanceList, false)
+    var collided = false
     
-    var collidablesLength = array_length(collidables)
-    
-    if (collidablesLength > 0)
+    for (var index = 0; index < collisions; index++)
     {
-        var collisions = instance_place_list(x, y, collidables, instanceList, true)
-        var collided = false
+        var collidedInstance = ds_list_find_value(instanceList, index)
+        var collidedFunction = collidedMap[$ string(collidedInstance.object_index)]
         
-        for (var index = 0; index < collisions; index++)
+        if (is_undefined(collidedFunction) || collidedFunction(collidedInstance, oldPositionX, oldPositionY))
         {
-            var collidedInstance = ds_list_find_value(instanceList, index)
-            var collidedIndex = collidedInstance.object_index
-            var collidedFunction = collidedMap[$ string(collidedIndex)]
-            
-            if (!is_undefined(collidedFunction))
-                collided = collided || collidedFunction(collidedInstance, oldPositionX, oldPositionY)
-            else
-                collided = true
-            
-            continue
+            collided = true
+            break
         }
-        
-        if collided
-        {
-            ds_list_clear(instanceList)
-            x = oldPositionX
-            y = oldPositionY
-            return true
-        }
-        
-        ds_list_clear(instanceList)
     }
+    
+    if (collisions > 0)
+        ds_list_clear(instanceList)
     
     x = oldPositionX
     y = oldPositionY
     
-    return false
+    return collided
 }
 
 function scr_get_collided_map()
@@ -73,11 +61,7 @@ function scr_get_collided_map()
 /// @returns {bool}
 function scr_collided_platform(object, oldX, oldY)
 {
-    
-    if (place_meeting(x, oldY, object))
-        return false
-    
-    return true
+    return !place_meeting(x, oldY, object)
 }
 
 /// @self object
@@ -90,32 +74,31 @@ function scr_collided_slope(object, oldX, oldY)
     
     with (object)
     {
-
+        var slopeWidth = bbox_right - bbox_left
+        
+        if (slopeWidth <= 0)
+            return true
+        
         var objectSide = 0
         var slopeStart = 0
-        var slopeEnd = 0
         
         if (image_xscale > 0)
         {
             objectSide = other.bbox_right
             slopeStart = bbox_bottom
-            slopeEnd = bbox_top
         }
         else 
         {
-        	objectSide = other.bbox_left
+            objectSide = other.bbox_left
             slopeStart = bbox_top
-            slopeEnd = bbox_bottom
         }
         
         objectSide = clamp(objectSide, bbox_left, bbox_right)
         
-        var slopeGradient = (sign(image_xscale) * (bbox_bottom - bbox_top)) / (bbox_right - bbox_left);
+        var slopeGradient = (sign(image_xscale) * (bbox_bottom - bbox_top)) / slopeWidth;
         var slopeY = slopeStart - round(slopeGradient * (objectSide - bbox_left));
         
-        if other.bbox_bottom >= slopeY
-            return true
-        
+        return other.bbox_bottom >= slopeY
     }
     
     return false

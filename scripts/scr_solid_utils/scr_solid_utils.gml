@@ -6,26 +6,17 @@
 function try_solid(xStep, yStep, maxSteps)
 {
     
-    var xOld = x;
-    var yOld = y;
     var freeStepCount = -1;
     
-    for (var index = 0; index < maxSteps; index++)
+    for (var index = 1; index <= maxSteps; index++)
     {
-        x += xStep
-        y += yStep
-        
-        if (!scr_solid(x, y))
+        if (!scr_solid(x + (xStep * index), y + (yStep * index)))
         {
-            freeStepCount = index + 1
+            freeStepCount = index
             break
         }
-        
-        continue
     }
     
-    x = xOld
-    y = yOld
     return freeStepCount
 }
 
@@ -73,12 +64,13 @@ function scr_slope()
     y++
     
     var slope = instance_place(x, y, obj_slope)
+    var onSlope = false
     
-    if slope
-        return scr_collided_slope(slope, 0, 0)
+    if slope != noone
+        onSlope = scr_collided_slope(slope, 0, 0)
     
     y--;
-    return false
+    return onSlope
 }
 
 /// @param {Real} xTarget
@@ -94,14 +86,14 @@ function scr_solid_slope(xTarget, yTarget)
     
     var slope = instance_place(x, y, obj_slope)
     
-    if slope
+    if slope != noone
     {
         
         if scr_collided_slope(slope, 0, 0)
         {
             var slopeDirection = sign(slope.image_xscale)
             
-            if slope != scaleX
+            if slopeDirection != scaleX
             {
                 x = xOld
                 y = yOld
@@ -120,28 +112,28 @@ function scr_solid_slope(xTarget, yTarget)
 function find_ground()
 {
     
-    var xOld = x
     var yOld = y
     var checks = 0
     
-    while !scr_solid(x + scaleX, y)
+    if scr_solid(x + scaleX, y)
+        return
+    
+    while true
     {
         checks++
-        y++
         
-        if scr_solid(x + scaleX, y)
+        if scr_solid(x + scaleX, y + 1)
         {
-            y--
-            
             if check_input("attack", true)
                 y -= 11
             
             break
         }
         
+        y++
+        
         if checks > 40
         {
-            x = xOld
             y = yOld
             break
         }
