@@ -168,6 +168,7 @@
     {"id":{"name":"obj_controllerwatcher","path":"objects/obj_controllerwatcher/obj_controllerwatcher.yy",},},
     {"id":{"name":"obj_dashpad","path":"objects/obj_dashpad/obj_dashpad.yy",},},
     {"id":{"name":"obj_debris_manager","path":"objects/obj_debris_manager/obj_debris_manager.yy",},},
+    {"id":{"name":"obj_debugstats","path":"objects/obj_debugstats/obj_debugstats.yy",},},
     {"id":{"name":"obj_destructible_big","path":"objects/obj_destructible_big/obj_destructible_big.yy",},},
     {"id":{"name":"obj_destructible_small","path":"objects/obj_destructible_small/obj_destructible_small.yy",},},
     {"id":{"name":"obj_destructible","path":"objects/obj_destructible/obj_destructible.yy",},},

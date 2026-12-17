@@ -12,6 +12,18 @@ pauseInputEnterListener = -1
 
 paused = false
 
+pauseIgnore = [
+    obj_input_manager, 
+    obj_pause, 
+    obj_screensizer, 
+    obj_controllerwatcher, 
+    obj_music_debris, 
+    obj_shell, 
+    obj_pacer,
+    obj_debugstats
+]
+pauseIgnoreLength = array_length(pauseIgnore)
+
 pauseSprite = -1
 pauseSpriteGui = -1
 pauseSpriteGuiAlpha = 1
@@ -183,13 +195,14 @@ pauseEnter = function()
     audio_emitter_position(obj_music.musicEmitter, obj_camera.centerX, obj_camera.centerY, 0)
     
     instance_deactivate_all(true)
-    instance_activate_object(obj_input_manager)
-    instance_activate_object(obj_pause)
-    instance_activate_object(obj_screensizer)
-    instance_activate_object(obj_controllerwatcher)
-    instance_activate_object(obj_music_debris)
-	instance_activate_object(obj_shell)
-	instance_activate_object(obj_pacer)
+    
+    for (var index = 0; index < pauseIgnoreLength; index++)
+    {
+        var indexObject = pauseIgnore[index]
+        
+        instance_activate_object(indexObject)
+        continue
+    }
     
     
     audio_pause_all()

@@ -334,3 +334,27 @@ function meta_global_set_var() {
 		deferred: false
 	}
 }
+
+function sh_stats(args)
+{
+    if instance_exists(obj_debugstats)
+    {
+        instance_destroy(obj_debugstats)
+        return
+    }
+    
+    instance_create_depth(0, 0, 0, obj_debugstats)
+    return
+}
+
+function meta_stats()
+{
+    return {
+		description: "toggles the debug stats",
+		arguments: [],
+		suggestions: [],
+		argumentDescriptions: [],
+		hidden: false,
+		deferred: false
+	}
+}
