@@ -19,8 +19,8 @@ function scr_baddie_grabbed_follow()
     
     if !instance_exists(grabbedBy) || grabbedBy.grabbedBaddie != id
     {
-        stateCurrent = BaddieStates.STAGGERED
-        staggeredTimer = 100
+        stateCurrent = BaddieStates.KNOCKED
+        knockedTimer = 100
         invincibleTimer = 30
         velocityY = -5
         sprite_index = spriteStun

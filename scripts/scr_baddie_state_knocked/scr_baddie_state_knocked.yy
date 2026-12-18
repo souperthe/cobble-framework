@@ -1,9 +1,9 @@
 {
   "$GMScript":"v1",
-  "%Name":"scr_baddie_state_staggered",
+  "%Name":"scr_baddie_state_knocked",
   "isCompatibility":false,
   "isDnD":false,
-  "name":"scr_baddie_state_staggered",
+  "name":"scr_baddie_state_knocked",
   "parent":{
     "name":"Baddie",
     "path":"folders/Scripts/Baddie.yy",

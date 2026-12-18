@@ -47,7 +47,7 @@ function scr_baddie_create()
     screamSound = -1
     screamTimer = 0
     
-    staggeredTimer = 0
+    knockedTimer = 0
     
     invincibleTimer = 0
     
@@ -87,7 +87,7 @@ function scr_baddie_define_states()
     stateLibrary[BaddieStates.GRABBED] = scr_baddie_state_grabbed
     stateLibrary[BaddieStates.THROWN] = scr_baddie_state_thrown
     stateLibrary[BaddieStates.SCREAM] = scr_baddie_state_scream
-    stateLibrary[BaddieStates.STAGGERED] = scr_baddie_state_staggered
+    stateLibrary[BaddieStates.KNOCKED] = scr_baddie_state_knocked
     stateLibrary[BaddieStates.ESCAPESPAWN] = scr_baddie_state_escapespawn
     
     return

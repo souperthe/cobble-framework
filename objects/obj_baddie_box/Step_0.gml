@@ -53,15 +53,15 @@ if array_contains(playerInstaKillStates, playerTouching.stateCurrentEnum)
 
 if array_contains(playerBumpStates, playerTouching.stateCurrentEnum)
 {
-    baddieInstance.stateCurrent = BaddieStates.STAGGERED
-    baddieInstance.staggeredTimer = 200
+    baddieInstance.stateCurrent = BaddieStates.KNOCKED
+    baddieInstance.knockedTimer = 200
     baddieInstance.velocityX = playerTouching.velocityX
     baddieInstance.velocityY = -5
     baddieInstance.sprite_index = baddieInstance.spriteStun
     baddieInstance.scaleX = -playerTouching.scaleX
     baddieInstance.bumpScaleX = 0.6
     baddieInstance.bumpScaleY = 1.4
-    baddieInstance.staggeredTimer = 200
+    baddieInstance.knockedTimer = 200
     baddieInstance.invincibleTimer = 30
     super_sound_oneshot_emitter_list(
         baddieInstance.emitter, 

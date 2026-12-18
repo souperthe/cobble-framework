@@ -298,7 +298,7 @@
     {"id":{"name":"scr_baddie_state_escapespawn","path":"scripts/scr_baddie_state_escapespawn/scr_baddie_state_escapespawn.yy",},},
     {"id":{"name":"scr_baddie_state_grabbed","path":"scripts/scr_baddie_state_grabbed/scr_baddie_state_grabbed.yy",},},
     {"id":{"name":"scr_baddie_state_scream","path":"scripts/scr_baddie_state_scream/scr_baddie_state_scream.yy",},},
-    {"id":{"name":"scr_baddie_state_staggered","path":"scripts/scr_baddie_state_staggered/scr_baddie_state_staggered.yy",},},
+    {"id":{"name":"scr_baddie_state_knocked","path":"scripts/scr_baddie_state_knocked/scr_baddie_state_knocked.yy",},},
     {"id":{"name":"scr_baddie_state_stun","path":"scripts/scr_baddie_state_stun/scr_baddie_state_stun.yy",},},
     {"id":{"name":"scr_baddie_state_thrown","path":"scripts/scr_baddie_state_thrown/scr_baddie_state_thrown.yy",},},
     {"id":{"name":"scr_baddie_state_turn","path":"scripts/scr_baddie_state_turn/scr_baddie_state_turn.yy",},},

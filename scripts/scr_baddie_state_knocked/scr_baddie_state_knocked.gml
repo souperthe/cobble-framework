@@ -1,13 +1,13 @@
 /// @self obj_baddie
-function scr_baddie_state_staggered()
+function scr_baddie_state_knocked()
 {
     
     if grounded
         velocityX = approach(velocityX, 0, 1)
     
-    staggeredTimer--
+    knockedTimer--
     
-    if staggeredTimer < 0
+    if knockedTimer < 0
         stateCurrent = stateNormal
 
     return

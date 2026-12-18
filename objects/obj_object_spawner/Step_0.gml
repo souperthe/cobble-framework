@@ -22,8 +22,8 @@ if refresh <= 0
         
         if object_is_ancestor(objectSpawned.object_index, obj_baddie)
         {
-            objectSpawned.stateCurrent = BaddieStates.STAGGERED
-            objectSpawned.staggeredTimer = 200
+            objectSpawned.stateCurrent = BaddieStates.KNOCKED
+            objectSpawned.knockedTimer = 200
             objectSpawned.sprite_index = objectSpawned.spriteStun
         }
         

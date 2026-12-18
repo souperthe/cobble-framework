@@ -53,7 +53,7 @@ function scr_enums()
         THROWOBJECT,
         GRABBED,
         PUMMEL,
-        STAGGERED,
+        KNOCKED,
         RAGE,
         SCREAM,
         THROWN,

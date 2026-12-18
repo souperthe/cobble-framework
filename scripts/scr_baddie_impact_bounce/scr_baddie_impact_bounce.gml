@@ -8,8 +8,8 @@ function scr_baddie_impact_bounce()
         if stateCurrent == BaddieStates.GRABBED || stateCurrent == BaddieStates.STUN || stateCurrent == BaddieStates.THROWN
             continue
         
-        stateCurrent = BaddieStates.STAGGERED
-        staggeredTimer = max(staggeredTimer, 60)
+        stateCurrent = BaddieStates.KNOCKED
+        knockedTimer = max(knockedTimer, 60)
         velocityX = 0
         velocityY = -11
         sprite_index = spriteStun

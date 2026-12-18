@@ -39,8 +39,8 @@ function scr_player_state_freefallland_enter(enterMessage)
         if stateCurrent == BaddieStates.GRABBED || stateCurrent == BaddieStates.STUN || stateCurrent == BaddieStates.THROWN
             continue
         
-        stateCurrent = BaddieStates.STAGGERED
-        staggeredTimer = max(staggeredTimer, 60)
+        stateCurrent = BaddieStates.KNOCKED
+        knockedTimer = max(knockedTimer, 60)
         velocityX = 0
         velocityY = -11
         sprite_index = spriteStun
