@@ -10,7 +10,6 @@ function scr_baddie_state_grabbed()
 }
 
 /// @self obj_baddie
-/// Called again from the player's End Step after it has moved, so the baddie never trails a frame behind
 function scr_baddie_grabbed_follow()
 {
     static grabbedYOffset = [0, 10, 20, 30, 35]

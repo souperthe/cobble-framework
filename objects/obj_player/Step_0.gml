@@ -2,12 +2,14 @@ if !obj_pacer.tick
     exit
 
 audio_emitter_position(emitter, x, y, 0);
+
+scr_player_destructibles()
+scr_player_ratblock()
+
 if stateCurrent != undefined
 {
     script_execute(stateCurrent.stateStep)
 }
-
-scr_player_destructibles()
 
 
 if grounded && velocityY > 0
@@ -24,7 +26,6 @@ if bufferVertical > 0
 
 jumpAllow = (grounded && velocityY > 0) || (coyoteTime && velocityY > 0)
 
-scr_player_ratblock()
 scr_player_metalblock()
 scr_player_spikecheck()
 scr_player_technicaldifficulty()

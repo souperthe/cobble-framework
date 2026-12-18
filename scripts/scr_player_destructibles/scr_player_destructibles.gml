@@ -1,8 +1,10 @@
 /// @self obj_player
-function scr_player_destructibles()
+/// @param {Bool} horizontal
+/// @param {Real} directionY
+/// @returns {Bool}
+function scr_player_can_break_destructible(horizontal, directionY)
 {
-    
-    static destructibleStates = [
+    static horizontalStates = [
         PlayerStates.MACH3, 
         PlayerStates.SUPLEXDASH, 
         PlayerStates.MACH2, 
@@ -10,53 +12,94 @@ function scr_player_destructibles()
         PlayerStates.CHAINSAWDASH,
         PlayerStates.CHAINSAWJUMP,
         PlayerStates.CHAINSAWNORMAL,
-        PlayerStates.CHAINSAWATTACK,
-        PlayerStates.NOCLIP,
+        PlayerStates.CHAINSAWATTACK
     ]
-    static destructibleStatesVerical = [
+    static verticalStates = [
         PlayerStates.SJUMP,
         PlayerStates.WALLCLIMB,
         PlayerStates.FREEFALL,
         PlayerStates.PILEDRIVER
     ]
     
-    static destructibleCheckDefault = [0, 0]
-    var destructibleCheck = destructibleCheckDefault
+    if stateCurrentEnum == PlayerStates.NOCLIP || stateCurrentEnum == PlayerStates.TRICKJUMP || sprite_index == spriteGet("dive")
+        return true;
     
-    if array_contains(destructibleStates, stateCurrentEnum)
+    if horizontal
+        return array_contains(horizontalStates, stateCurrentEnum);
+    
+    if array_contains(verticalStates, stateCurrentEnum)
+        return true;
+    
+    if directionY < 0 && (stateCurrentEnum == PlayerStates.JUMP || stateCurrentEnum == PlayerStates.UPPERCUT)
+        return true;
+    
+    return false;
+}
+
+/// @self obj_player
+/// @returns {Bool}
+function scr_player_can_break_ratblock()
+{
+    static ratStates = [PlayerStates.CHAINSAWDASH, PlayerStates.CHAINSAWATTACK, PlayerStates.NOCLIP]
+    
+    return array_contains(ratStates, stateCurrentEnum);
+}
+
+/// @self obj_player
+/// @param {Real} checkX
+/// @param {Real} checkY
+/// @returns {Bool}
+function scr_player_break_at(checkX, checkY)
+{
+    var horizontal = checkY == y
+    var directionY = sign(checkY - y)
+    var broke = false
+    
+    if scr_player_can_break_destructible(horizontal, directionY)
     {
-        destructibleCheck = [x + velocityX, y]
+        
+        repeat (4)
+        {
+            var destructibleTouching = instance_place(checkX, checkY, obj_destructible)
+            
+            if destructibleTouching == noone
+                break
+            
+            instance_destroy(destructibleTouching)
+            broke = true
+        }
     }
     
-    if array_contains(destructibleStatesVerical, stateCurrentEnum)
+    if horizontal && scr_player_can_break_ratblock()
     {
-        destructibleCheck = [x, y + velocityY]
+        var ratTouching = instance_place(checkX, checkY, obj_ratblock)
+        
+        if ratTouching != noone
+        {
+            ratTouching.hitX = x
+            instance_destroy(ratTouching)
+            broke = true
+        }
     }
+    
+    return broke;
+}
+
+/// @self obj_player
+function scr_player_destructibles()
+{
+    
+    if velocityX != 0
+        scr_player_break_at(x + velocityX, y)
+    
+    if velocityY != 0
+        scr_player_break_at(x, y + velocityY)
     
     if stateCurrentEnum == PlayerStates.JUMP
-    {
-        destructibleCheck = [x, y - 1]
-    }
+        scr_player_break_at(x, y - 1)
     
-    if stateCurrentEnum == PlayerStates.UPPERCUT && velocityY < 0
-    {
-        destructibleCheck = [x, y + velocityY]
-    }
+    if velocityX != 0 && velocityY != 0
+        scr_player_break_at(x + velocityX, y + velocityY)
     
-    if sprite_index = spriteGet("dive") || stateCurrentEnum == PlayerStates.TRICKJUMP || stateCurrentEnum == PlayerStates.NOCLIP
-        destructibleCheck = [x + velocityX, y + velocityY]
-    
-    if destructibleCheck == destructibleCheckDefault
-    {
-        return
-    }
-    
-    var destructibleCheckX = destructibleCheck[0]
-    var destructibleCheckY = destructibleCheck[1]
-    var destructibleTouching = instance_place(destructibleCheckX, destructibleCheckY, obj_destructible)
-    
-    if destructibleTouching
-        instance_destroy(destructibleTouching)
-    
-    return
+    return;
 }

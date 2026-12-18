@@ -1,4 +1,5 @@
 event_inherited();
+collideBreak = method(id, scr_player_break_at)
 depth = -10;
 stateLibrary = []
 stateNames = []

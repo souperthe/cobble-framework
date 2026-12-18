@@ -14,6 +14,8 @@ function scr_rigid_body_create()
     snapPrecision = 0.25
     snapMaxUp = 2.27
     snapMaxDown = 3
+    
+    collideBreak = undefined
     return
 }
 

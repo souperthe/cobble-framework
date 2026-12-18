@@ -36,6 +36,9 @@ function scr_collide()
     {
         var wallAhead = scr_solid(x + horizontalDirection, y);
         
+        if (wallAhead && !is_undefined(collideBreak) && collideBreak(x + horizontalDirection, y))
+            wallAhead = scr_solid(x + horizontalDirection, y);
+        
         if (wallAhead)
         {
             for (var slopeAscentStep = 1; slopeAscentStep <= maximumSlopeClimbHeight; slopeAscentStep++)
@@ -72,7 +75,12 @@ function scr_collide()
     
     if (pixelsY == 0 && verticalDirection != 0)
     {
-        if (scr_solid(x, y + verticalDirection))
+        var blockedProbe = scr_solid(x, y + verticalDirection);
+        
+        if (blockedProbe && !is_undefined(collideBreak) && collideBreak(x, y + verticalDirection))
+            blockedProbe = scr_solid(x, y + verticalDirection);
+        
+        if (blockedProbe)
         {
             velocityY = 0;
             velocityYCarry = 0;
@@ -84,7 +92,12 @@ function scr_collide()
     
     repeat (pixelsY)
     {
-        if (scr_solid(x, y + verticalDirection))
+        var blockedVertical = scr_solid(x, y + verticalDirection);
+        
+        if (blockedVertical && !is_undefined(collideBreak) && collideBreak(x, y + verticalDirection))
+            blockedVertical = scr_solid(x, y + verticalDirection);
+        
+        if (blockedVertical)
         {
             velocityY = 0;
             velocityYCarry = 0;

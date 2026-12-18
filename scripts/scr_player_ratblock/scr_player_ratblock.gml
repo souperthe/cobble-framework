@@ -2,25 +2,13 @@
 function scr_player_ratblock()
 {
     
+    if !scr_player_can_break_ratblock()
+        return;
+    
     if distance_to_object(obj_ratblock) > 600
-        return
+        return;
     
-    var ratTouching = instance_place(x + velocityX, y, obj_ratblock)
-    
-    if !ratTouching
-        ratTouching = instance_place(x + scaleX, y, obj_ratblock)
-    
-    var ratStates = [PlayerStates.CHAINSAWDASH, PlayerStates.CHAINSAWATTACK, PlayerStates.NOCLIP]
-    
-    if !array_contains(ratStates, stateCurrentEnum)
-        return
-    
-    if ratTouching
-    {
-        ratTouching.hitX = x
-        instance_destroy(ratTouching)
-    }
-    
-    
-    return
+    scr_player_break_at(x + velocityX, y)
+    scr_player_break_at(x + scaleX, y)
+    return;
 }
