@@ -21,9 +21,6 @@ function scr_pause_exit()
     global.warpObject = obj_null
     global.warpRoom = global.hubRoom
     
-    with obj_player
-        stateSwitch(PlayerStates.BACKTOHUB)
-    
     instance_create_depth(0, 0, 0, obj_room_warp)
     return
 }
