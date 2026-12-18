@@ -4,6 +4,23 @@ var doorTarget = string_lower(global.warpDoor)
 if doorTarget == "hub"
     exit
 
+if doorTarget == "hubexit"
+{
+    x = global.hubX
+    y = global.hubY
+    global.roomStartX = x
+    global.roomStartY = y
+    global.roomPlaced = true
+    global.warpObject = obj_null
+    
+    if stateCurrentEnum != PlayerStates.BACKTOHUB
+        stateSwitch(PlayerStates.BACKTOHUB)
+    
+    scr_player_backtohub_drop()
+    signalPlacedAtDoor.fire()
+    exit
+}
+
 var doorObject = asset_get_index("obj_door_" + doorTarget)
 
 if !instance_exists(doorObject)

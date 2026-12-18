@@ -91,6 +91,7 @@ invincibleFlash = false
 
 
 scaleVisual = 1
+drawOffsetY = 0
 
 followers = []
 

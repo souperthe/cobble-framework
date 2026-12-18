@@ -79,6 +79,7 @@ function scr_player_get_state_library()
     stateRegister(PlayerStates.TRICKJUMP, "trickjump")
     stateRegister(PlayerStates.NOCLIP, "noclip")
     stateRegister(PlayerStates.CROUCH, "crouch")
+    stateRegister(PlayerStates.BACKTOHUB, "backtohub")
     
     return;
 }

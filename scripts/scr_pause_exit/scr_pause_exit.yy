@@ -1,0 +1,13 @@
+{
+  "$GMScript":"v1",
+  "%Name":"scr_pause_exit",
+  "isCompatibility":false,
+  "isDnD":false,
+  "name":"scr_pause_exit",
+  "parent":{
+    "name":"PauseOptions",
+    "path":"folders/Scripts/PauseOptions.yy",
+  },
+  "resourceType":"GMScript",
+  "resourceVersion":"2.0",
+}

@@ -26,7 +26,7 @@ function scr_player_state_freefallland_enter(enterMessage)
     super_sound_oneshot_emitter(emitter, sfx_groundpound)
     
     if enterMessage != "smash"
-        return
+        return;
     
     obj_camera.shake(12, 1)
     

@@ -1,0 +1,13 @@
+{
+  "$GMScript":"v1",
+  "%Name":"scr_player_state_backtohub",
+  "isCompatibility":false,
+  "isDnD":false,
+  "name":"scr_player_state_backtohub",
+  "parent":{
+    "name":"Actor",
+    "path":"folders/Scripts/Player/States/Actor.yy",
+  },
+  "resourceType":"GMScript",
+  "resourceVersion":"2.0",
+}

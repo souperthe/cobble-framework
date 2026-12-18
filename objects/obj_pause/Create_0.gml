@@ -43,7 +43,7 @@ pauseOptionsLevel = {
     "options" : scr_pause_options,
     "restart level" : scr_pause_restart,
     "chef tasks" : scr_pause_resume,
-    "exit level" : scr_pause_resume
+    "exit level" : scr_pause_exit
 }
 
 pauseOptionsHubNames = ["resume", "options", "main menu"]
@@ -193,6 +193,17 @@ pauseEnter = function()
     pauseSpriteGui = getSpriteGui()
     pauseSpriteGuiAlpha = 1
     audio_emitter_position(obj_music.musicEmitter, obj_camera.centerX, obj_camera.centerY, 0)
+    
+    if global.levelCurrent != undefined
+    {
+        pauseOptions = pauseOptionsLevel
+        pauseOptionNames = pauseOptionsLevelNames
+    }
+    else 
+    {   
+        pauseOptions = pauseOptionsHub
+        pauseOptionNames = pauseOptionsHubNames
+    }
     
     instance_deactivate_all(true)
     

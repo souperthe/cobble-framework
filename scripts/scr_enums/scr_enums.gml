@@ -39,6 +39,7 @@ function scr_enums()
         TRICKJUMP,
         NOCLIP,
         CROUCH,
+        BACKTOHUB,
         _length
     }
     

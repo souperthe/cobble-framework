@@ -71,35 +71,33 @@ function scr_collided_platform(object, oldX, oldY)
 /// @returns {bool}
 function scr_collided_slope(object, oldX, oldY)
 {
+    var slopeLeft = object.bbox_left
+    var slopeRight = object.bbox_right
+    var slopeTop = object.bbox_top
+    var slopeBottom = object.bbox_bottom
+    var slopeWidth = slopeRight - slopeLeft
     
-    with (object)
+    if (slopeWidth <= 0)
+        return true
+    
+    var objectSide = 0
+    var slopeStart = 0
+    
+    if (object.image_xscale > 0)
     {
-        var slopeWidth = bbox_right - bbox_left
-        
-        if (slopeWidth <= 0)
-            return true
-        
-        var objectSide = 0
-        var slopeStart = 0
-        
-        if (image_xscale > 0)
-        {
-            objectSide = other.bbox_right
-            slopeStart = bbox_bottom
-        }
-        else 
-        {
-            objectSide = other.bbox_left
-            slopeStart = bbox_top
-        }
-        
-        objectSide = clamp(objectSide, bbox_left, bbox_right)
-        
-        var slopeGradient = (sign(image_xscale) * (bbox_bottom - bbox_top)) / slopeWidth;
-        var slopeY = slopeStart - round(slopeGradient * (objectSide - bbox_left));
-        
-        return other.bbox_bottom >= slopeY
+        objectSide = bbox_right
+        slopeStart = slopeBottom
+    }
+    else 
+    {
+        objectSide = bbox_left
+        slopeStart = slopeTop
     }
     
-    return false
+    objectSide = clamp(objectSide, slopeLeft, slopeRight)
+    
+    var slopeGradient = (sign(object.image_xscale) * (slopeBottom - slopeTop)) / slopeWidth;
+    var slopeY = slopeStart - round(slopeGradient * (objectSide - slopeLeft));
+    
+    return bbox_bottom >= slopeY
 }

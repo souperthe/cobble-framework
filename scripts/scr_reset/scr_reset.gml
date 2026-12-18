@@ -44,7 +44,9 @@ function scr_reset()
         tvYOffset = -300
         tvExpressionForceTime = 0
         sprite_index = spr_tv_off
-        alarm[0] = 60
+        
+        if global.levelCurrent
+            alarm[0] = 60
     }
     
     with obj_hud_score

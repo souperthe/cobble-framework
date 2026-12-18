@@ -36,7 +36,7 @@ function scr_baddie_grabbed_follow()
     }
     
     if grabbedBy.stateCurrentEnum == PlayerStates.HITSUN
-        return
+        return;
     
     scaleX = grabbedBy.scaleX
     
