@@ -15,7 +15,7 @@ if freeze || instance_exists(obj_ghostcollectibles)
 if extreme
 {
     scr_pizza_extreme_step()
-    return;
+    exit;
 }
 
 if array_contains(playerStatesFreeze, playerTarget.stateCurrentEnum)

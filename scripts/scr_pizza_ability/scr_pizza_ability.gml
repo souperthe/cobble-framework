@@ -7,6 +7,8 @@ function PizzaAbility(targetEnter, targetEnded, targetCheck, targetCooldown) con
     cooldown = targetCooldown
     cooldownMax = targetCooldown
     
+    timer = 0
+    
     callbackEnded = targetEnded
     callbackEnter = targetEnter
     callbackCheck = targetCheck

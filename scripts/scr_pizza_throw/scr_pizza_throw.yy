@@ -1,0 +1,13 @@
+{
+  "$GMScript":"v1",
+  "%Name":"scr_pizza_throw",
+  "isCompatibility":false,
+  "isDnD":false,
+  "name":"scr_pizza_throw",
+  "parent":{
+    "name":"Throwing",
+    "path":"folders/Scripts/PizzaExtreme/Throwing.yy",
+  },
+  "resourceType":"GMScript",
+  "resourceVersion":"2.0",
+}

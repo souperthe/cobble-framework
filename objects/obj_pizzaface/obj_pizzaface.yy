@@ -13,8 +13,8 @@
   "name":"obj_pizzaface",
   "overriddenProperties":[],
   "parent":{
-    "name":"Persistent",
-    "path":"folders/Objects/Persistent.yy",
+    "name":"Pizzaface",
+    "path":"folders/Objects/Persistent/Pizzaface.yy",
   },
   "parentObjectId":null,
   "persistent":true,

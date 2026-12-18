@@ -1,0 +1,13 @@
+{
+  "$GMScript":"v1",
+  "%Name":"scr_pizza_path",
+  "isCompatibility":false,
+  "isDnD":false,
+  "name":"scr_pizza_path",
+  "parent":{
+    "name":"Grid",
+    "path":"folders/Scripts/PizzaExtreme/Helper/Grid.yy",
+  },
+  "resourceType":"GMScript",
+  "resourceVersion":"2.0",
+}

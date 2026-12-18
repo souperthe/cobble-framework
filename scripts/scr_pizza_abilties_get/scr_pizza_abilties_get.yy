@@ -5,8 +5,8 @@
   "isDnD":false,
   "name":"scr_pizza_abilties_get",
   "parent":{
-    "name":"PizzaExtreme",
-    "path":"folders/Scripts/PizzaExtreme.yy",
+    "name":"Abilities",
+    "path":"folders/Scripts/PizzaExtreme/Abilities.yy",
   },
   "resourceType":"GMScript",
   "resourceVersion":"2.0",
