@@ -1,0 +1,13 @@
+{
+  "$GMScript":"v1",
+  "%Name":"scr_pizza_abilties_get",
+  "isCompatibility":false,
+  "isDnD":false,
+  "name":"scr_pizza_abilties_get",
+  "parent":{
+    "name":"PizzaExtreme",
+    "path":"folders/Scripts/PizzaExtreme.yy",
+  },
+  "resourceType":"GMScript",
+  "resourceVersion":"2.0",
+}

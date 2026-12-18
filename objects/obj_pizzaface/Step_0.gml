@@ -11,7 +11,14 @@ if freeze || instance_exists(obj_ghostcollectibles)
     exit
 }
 
-if array_contains(freezePlayerStates, targetPlayer.stateCurrentEnum)
+
+if extreme
+{
+    scr_pizza_extreme_step()
+    return;
+}
+
+if array_contains(playerStatesFreeze, playerTarget.stateCurrentEnum)
 {
     exit
 }
@@ -23,7 +30,7 @@ if image_alpha <= 1
 }
 
 
-var moveDirection = point_direction(x, y, targetPlayer.x, targetPlayer.y)
+var moveDirection = point_direction(x, y, playerTarget.x, playerTarget.y)
 var moveX = lengthdir_x(moveSpeed, moveDirection)
 var moveY = lengthdir_y(moveSpeed, moveDirection)
 
@@ -31,7 +38,7 @@ x += moveX
 y += moveY
 
 
-if place_meeting(x, y, targetPlayer)
+if place_meeting(x, y, playerTarget)
 {
     game_end()
 }
