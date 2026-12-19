@@ -142,6 +142,16 @@ function scr_pizza_grid_passable(objectIndex)
     return false
 }
 
+/// @param {Id.Instance} instance
+/// @return {Bool}
+function scr_pizza_grid_minipillar_open(instance)
+{
+    if instance.object_index != obj_minipillar
+        return false
+    
+    return instance.reverse != global.panic
+}
+
 /// @return {Bool}
 /// @self obj_pizzaface
 function scr_pizza_grid_line_clear(fromX, fromY, toX, toY)
@@ -181,6 +191,9 @@ function scr_pizza_grid_build()
     with obj_solid
     {
         if scr_pizza_grid_passable(object_index)
+            continue;
+        
+        if scr_pizza_grid_minipillar_open(id)
             continue;
         
         if bbox_right <= bbox_left || bbox_bottom <= bbox_top
