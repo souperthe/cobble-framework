@@ -28,16 +28,25 @@ function scr_pizza_throw_lob()
     var plan = scr_pizza_lob_plan()
     
     if is_undefined(plan)
+        plan = lobPlan
+    
+    lobPlan = undefined
+    
+    if is_undefined(plan)
         return false
+    
+    var flightTicks = plan.flightTicks
+    var throwX = (plan.landX - x) / flightTicks
+    var throwY = (plan.landY - y - lobGravity * flightTicks * flightTicks * 0.5) / flightTicks
     
     var lobObject = array_random(lobObjects)
     var baddie = instance_create_depth(x, y, depth + 1, lobObject)
     
     baddie.escape = false
     baddie.escapeStun = false
-    baddie.velocityX = plan.velocityX
-    baddie.velocityY = plan.velocityY
-    baddie.lobVelocityX = plan.velocityX
+    baddie.velocityX = throwX
+    baddie.velocityY = throwY
+    baddie.lobVelocityX = throwX
     baddie.lobTargetY = plan.landY
     baddie.lobArmHeight = lobArmHeight
     baddie.lobArmed = false
@@ -46,7 +55,7 @@ function scr_pizza_throw_lob()
     baddie.moveAndCollide = false
     baddie.scaleX = 1
     
-    if plan.velocityX < 0
+    if throwX < 0
         baddie.scaleX = -1
     
     baddie.stateCurrent = BaddieStates.PIZZAFACELOB
@@ -103,13 +112,10 @@ function scr_pizza_lob_plan()
             if stunTicks < 0
                 continue
             
-            var throwX = (landX - x) / flightTicks
-            var throwY = (landY - y - lobGravity * flightTicks * flightTicks * 0.5) / flightTicks
-            
             return {
-                velocityX : throwX,
-                velocityY : throwY,
+                landX : landX,
                 landY : landY,
+                flightTicks : flightTicks,
                 stunTicks : stunTicks
             }
         }

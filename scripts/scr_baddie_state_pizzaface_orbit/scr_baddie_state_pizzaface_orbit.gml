@@ -5,8 +5,14 @@ function scr_baddie_state_pizzaface_orbit()
     velocityX = 0
     velocityY = 0
     
-    if instance_exists(swarmOwner) && array_contains(swarmOwner.swarm, id)
-        return;
+    if instance_exists(swarmOwner)
+    {
+        if array_contains(swarmOwner.swarm, id)
+            return;
+        
+        if swarmOwner.catchBaddie == id
+            return;
+    }
     
     scr_baddie_pizzaface_drop()
     return;

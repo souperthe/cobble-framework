@@ -131,7 +131,11 @@ function scr_enums()
         PHASEWINDUP,
         PHASING,
         SWARMWINDUP,
-        SWARM
+        SWARM,
+        DODGE,
+        STUNNED,
+        CATCH,
+        RECOVERING
     }
     
     enum CellType {

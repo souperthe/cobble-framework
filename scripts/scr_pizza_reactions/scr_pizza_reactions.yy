@@ -1,0 +1,13 @@
+{
+  "$GMScript":"v1",
+  "%Name":"scr_pizza_reactions",
+  "isCompatibility":false,
+  "isDnD":false,
+  "name":"scr_pizza_reactions",
+  "parent":{
+    "name":"Helper",
+    "path":"folders/Scripts/PizzaExtreme/Helper.yy",
+  },
+  "resourceType":"GMScript",
+  "resourceVersion":"2.0",
+}

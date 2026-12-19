@@ -34,6 +34,7 @@ function scr_pizza_throw_init()
     lobColor = c_orange
     lobPitch = 0.85
     lobbed = []
+    lobPlan = undefined
     
     throwTime = throwDelayFirst
     throwWinding = 0
@@ -131,6 +132,12 @@ function scr_pizza_throw_pick()
     if !scr_pizza_lob_allowed()
         return;
     
+    var plan = scr_pizza_lob_plan()
+    
+    if is_undefined(plan)
+        return;
+    
+    lobPlan = plan
     throwPicked = scr_pizza_throw_lob
     throwColor = lobColor
     throwPitch = lobPitch

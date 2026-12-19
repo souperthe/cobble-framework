@@ -347,3 +347,35 @@ function scr_pizza_debug_draw()
     draw_set_valign(fa_top)
     return
 }
+
+
+/// @param {Real} positionX
+/// @param {Real} positionY
+/// @param {Real} half
+/// @return {Bool}
+/// @self obj_pizzaface
+function scr_pizza_grid_box_blocked(positionX, positionY, half)
+{
+    var steps = max(2, ceil(half * 2 / (gridCell * 0.5)))
+    
+    for (var stepY = 0; stepY <= steps; stepY++)
+    {
+        for (var stepX = 0; stepX <= steps; stepX++)
+        {
+            if stepX != 0 && stepX != steps && stepY != 0 && stepY != steps
+                continue
+            
+            var checkX = positionX - half + half * 2 * stepX / steps
+            var checkY = positionY - half + half * 2 * stepY / steps
+            
+            if scr_pizza_grid_cell_blocked(checkX, checkY)
+                return true
+            
+            continue
+        }
+        
+        continue
+    }
+    
+    return false
+}

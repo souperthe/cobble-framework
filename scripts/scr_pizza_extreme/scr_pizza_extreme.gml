@@ -22,6 +22,10 @@ function scr_pizza_extreme_create()
     stateLibrary[PizzaStates.PHASING] = scr_pizza_state_phasing
     stateLibrary[PizzaStates.SWARMWINDUP] = scr_pizza_state_swarm_windup
     stateLibrary[PizzaStates.SWARM] = scr_pizza_state_swarm
+    stateLibrary[PizzaStates.DODGE] = scr_pizza_state_dodge
+    stateLibrary[PizzaStates.STUNNED] = scr_pizza_state_stunned
+    stateLibrary[PizzaStates.CATCH] = scr_pizza_state_catch
+    stateLibrary[PizzaStates.RECOVERING] = scr_pizza_state_recovering
     
     abilities = scr_pizza_abilities_get()
     
@@ -81,6 +85,7 @@ function scr_pizza_extreme_create()
     scr_pizza_grid_init()
     scr_pizza_grid_build()
     scr_pizza_throw_init()
+    scr_pizza_reactions_init()
     
     var abilitiesLength = array_length(abilities)
     
@@ -119,7 +124,9 @@ function scr_pizza_extreme_step()
     scr_pizza_aggression_update()
     scr_pizza_throw_update()
     scr_pizza_abilities_update()
+    scr_pizza_thrown_react()
     
+    stateCallback = stateLibrary[state]
     stateCallback()
     return
 }
@@ -135,6 +142,8 @@ function scr_pizza_extreme_room_start()
     }
     
     scr_pizza_phase_reset()
+    sprite_index = spr_pizzaface
+    image_speed = 0.35
     throwEnabled = is_undefined(phaseCarried) && !swarmCarried
     image_alpha = 0
     x = playerTarget.x

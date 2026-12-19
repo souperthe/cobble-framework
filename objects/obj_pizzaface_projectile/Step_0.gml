@@ -19,6 +19,34 @@ if parryTouching and !parried
     parried = true
 }
 
+if parried && instance_exists(obj_pizzaface) && obj_pizzaface.extreme && obj_pizzaface.state != PizzaStates.DOOR && obj_pizzaface.state != PizzaStates.RECOVERING
+{
+    var projectileSpeed = point_distance(0, 0, velocityX, velocityY)
+    var homeDirection = point_direction(x, y, obj_pizzaface.x, obj_pizzaface.y)
+    
+    velocityX = lerp(velocityX, lengthdir_x(projectileSpeed, homeDirection), parriedHoming)
+    velocityY = lerp(velocityY, lengthdir_y(projectileSpeed, homeDirection), parriedHoming)
+}
+
+if parried
+{
+    var pizzafaceTouching = instance_place(x, y, obj_pizzaface)
+    
+    if pizzafaceTouching != noone && pizzafaceTouching.extreme
+    {
+        var stunned = false
+        
+        with pizzafaceTouching
+            stunned = scr_pizza_parried_hit(other.id)
+        
+        if stunned
+        {
+            instance_destroy()
+            exit
+        }
+    }
+}
+
 if (playerTouching != noone) and !parried
 {
     
@@ -40,7 +68,7 @@ var viewInRectangle = point_in_rectangle(x, y, viewLeft - offscreenMargin, viewT
 
 if point_in_rectangle(x, y, viewLeft, viewTop, viewRight, viewBottom)
     seenOnScreen = true
-else if seenOnScreen && !viewInRectangle
+else if seenOnScreen && !viewInRectangle && !parried
 {
     instance_destroy(id, false)
     exit

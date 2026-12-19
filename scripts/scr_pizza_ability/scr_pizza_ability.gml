@@ -99,11 +99,40 @@ function scr_pizza_abilities_update()
         
         if ability.cooldown > 0 || !scr_pizza_ability_check(ability)
             continue
-        
-        trace(ability.name)
         scr_pizza_ability_enter(ability)
         return;
     }
     
+    return;
+}
+
+/// @self obj_pizzaface
+function scr_pizza_abilities_cancel()
+{
+    if state == PizzaStates.SWARM || state == PizzaStates.SWARMWINDUP
+    {
+        scr_pizza_swarm_release()
+        scr_pizza_swarm_end()
+    }
+    
+    if state == PizzaStates.PHASEWINDUP || state == PizzaStates.PHASING
+    {
+        var ability = scr_pizza_ability_get("phase")
+        ability.cooldown = irandom_range(phaseCooldownMin, phaseCooldownMax)
+    }
+    
+    if state == PizzaStates.CATCH
+        catchBaddie = noone
+    
+    scr_pizza_phase_reset()
+    scr_pizza_throw_cancel()
+    sprite_index = spr_pizzaface
+    
+    if throwTime <= 0
+        throwTime = throwAfterPhase
+    
+    state = PizzaStates.CHASE
+    throwEnabled = true
+    pathTimer = 0
     return;
 }

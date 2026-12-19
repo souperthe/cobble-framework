@@ -1,0 +1,13 @@
+{
+  "$GMScript":"v1",
+  "%Name":"scr_pizza_state_stunned",
+  "isCompatibility":false,
+  "isDnD":false,
+  "name":"scr_pizza_state_stunned",
+  "parent":{
+    "name":"States",
+    "path":"folders/Scripts/PizzaExtreme/States.yy",
+  },
+  "resourceType":"GMScript",
+  "resourceVersion":"2.0",
+}

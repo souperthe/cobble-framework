@@ -17,6 +17,7 @@ offscreenMargin = 96
 alarm[0] = 2
 
 parried = false
+parriedHoming = 0.25
 
 
 playerDestroyStates = [
