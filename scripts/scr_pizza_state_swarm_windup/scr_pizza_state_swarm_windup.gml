@@ -30,5 +30,6 @@ function scr_pizza_state_swarm_windup()
     shakeY = 0
     image_blend = c_white
     scr_pizza_swarm_start()
+    scr_pizza_player_catch()
     return;
 }

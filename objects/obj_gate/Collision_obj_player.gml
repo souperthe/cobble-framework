@@ -10,8 +10,7 @@ if !check_input("up", false)
     exit
 
 playerTouching.stateSwitch(PlayerStates.ENTERLEVEL)
-audio_sound_gain(obj_music.musicInstanceCurrent, 0, 2000)
-obj_music_debris.add(obj_music.musicInstanceCurrent)
+obj_music.musicStop(2000)
 global.hubRoom = room
 global.hubX = playerTouching.x
 global.hubY = playerTouching.y

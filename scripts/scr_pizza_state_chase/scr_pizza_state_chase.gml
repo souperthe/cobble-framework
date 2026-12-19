@@ -9,6 +9,6 @@ function scr_pizza_state_chase()
     if state == PizzaStates.CHASE
         scr_pizza_phase_out_update()
 
-    
+    scr_pizza_player_catch()
     return
 }

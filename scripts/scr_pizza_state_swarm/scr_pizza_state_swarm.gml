@@ -3,6 +3,7 @@ function scr_pizza_state_swarm()
 {
     scr_pizza_state_chase()
     scr_pizza_swarm_update()
+    scr_pizza_player_catch()
     return;
 }
 

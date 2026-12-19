@@ -1,3 +1,5 @@
+if !scr_hud_should_draw() exit;
+
 tvX = obj_screensizer.hudWidth - 115
 tvY = 80 + tvYOffset
 

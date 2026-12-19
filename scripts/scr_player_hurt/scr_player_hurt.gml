@@ -9,6 +9,12 @@ function scr_player_hurt(hazard)
     if invincibleTimer > 0
         return false
     
+    if stateCurrentEnum == PlayerStates.DOOR
+        return false
+    
+    if instance_exists(obj_room_warp)
+        return false
+    
     var scaleXOld = scaleX
     var hurtMessage = ""
     

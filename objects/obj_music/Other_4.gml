@@ -14,17 +14,14 @@ if roomSecretMusic != undefined
     musicLastAsset = audio_sound_get_asset(musicInstanceCurrent)
     musicLastLoop = audio_sound_get_loop(musicInstanceCurrent)
     
-    musicInstanceSecret = audio_play_sound_on(musicEmitter, roomSecretMusic.song, true, 0)
-    
     var musicSoundAveragePosition = audio_sound_get_average_position(musicInstanceCurrent)
     var secretLength = audio_sound_length(roomSecretMusic.song)
     
+    musicInstanceSecret = audio_play_sound_on(musicEmitter, roomSecretMusic.song, true, 0)
     audio_sound_set_track_position(musicInstanceSecret, musicSoundAveragePosition * secretLength)
-    
     audio_sound_gain(musicInstanceSecret, 1, musicFadeTime / 2)
-    audio_sound_gain(musicInstanceCurrent, 0, musicFadeTime / 2)
     
-    musicDebris.add(musicInstanceCurrent)
+    musicStop(musicFadeTime / 2)
     exit
 }
 
@@ -32,18 +29,11 @@ if musicInstanceSecret != undefined
 {
     
     if musicLastAsset != -1
-    {
-        musicInstanceCurrent = audio_play_sound_on(musicEmitter, musicLastAsset, musicLastLoop, 0, 0)
-        audio_sound_set_track_position(musicInstanceCurrent, musicLastPosition)
-        audio_sound_gain(musicInstanceCurrent, 1, musicFadeTime / 2)
-    } 
+        musicPlay(musicLastAsset, musicFadeTime / 2, musicLastPosition, musicLastLoop)
     
     audio_sound_gain(musicInstanceSecret, 0, musicFadeTime / 2)
-    
     musicDebris.add(musicInstanceSecret)
-    
     musicInstanceSecret = undefined
-    
     exit
 }
 
@@ -59,19 +49,12 @@ if audio_sound_get_asset(musicInstanceCurrent) == roomMusic.song
 
 if !roomMusic.fade || !audio_is_playing(musicInstanceCurrent)
 {
-    audio_stop_sound(musicInstanceCurrent)
-    musicInstanceCurrent = audio_play_sound_on(musicEmitter, roomMusic.song, true, 0)
+    musicPlay(roomMusic.song)
     exit
 }
 
-var musicInstanceOld = musicInstanceCurrent
-var musicTrackAveragePosition = audio_sound_get_average_position(musicInstanceOld)
+var musicTrackAveragePosition = audio_sound_get_average_position(musicInstanceCurrent)
+var musicTrackLength = audio_sound_length(roomMusic.song)
 
-musicDebris.add(musicInstanceOld)
-audio_sound_gain(musicInstanceOld, 0, musicFadeTime)
-musicInstanceCurrent = audio_play_sound_on(musicEmitter, roomMusic.song, true, 0, 0)
-var newMusixTrackLength = audio_sound_length(musicInstanceCurrent)
-
-audio_sound_gain(musicInstanceCurrent, 1, musicFadeTime)
-audio_sound_set_track_position(musicInstanceCurrent, musicTrackAveragePosition * newMusixTrackLength)
+musicPlay(roomMusic.song, musicFadeTime, musicTrackAveragePosition * musicTrackLength)
 musicMagnetState = 0

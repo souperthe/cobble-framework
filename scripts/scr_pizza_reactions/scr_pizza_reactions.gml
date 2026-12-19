@@ -95,42 +95,35 @@ function scr_pizza_thrown_check(baddie)
 {
     var key = string(baddie)
     var decision = thrownSeen[$ key]
-    var catching = decision == "catch" && state == PizzaStates.CHASE
-    
-    if place_meeting(x, y, baddie) && !catching
-    {
-        scr_pizza_thrown_hit(baddie)
-        return true
-    }
-    
+    var touching = place_meeting(x, y, baddie)
     var flyX = baddie.thrownX
     var flyY = baddie.thrownY
     var flySpeed = sqr(flyX) + sqr(flyY)
+    var timeToClosest = 0
+    var missX = x - baddie.x
+    var missY = y - baddie.y
     
-    if flySpeed < 1
-        return false
+    if flySpeed >= 1
+    {
+        timeToClosest = (missX * flyX + missY * flyY) / flySpeed
+        missX -= flyX * timeToClosest
+        missY -= flyY * timeToClosest
+    }
     
-    var offsetX = x - baddie.x
-    var offsetY = y - baddie.y
-    var timeToClosest = (offsetX * flyX + offsetY * flyY) / flySpeed
+    var onTarget = timeToClosest >= 0 && timeToClosest <= thrownReactTicks && point_distance(0, 0, missX, missY) <= thrownHitRadius
     
-    if timeToClosest < 0 || timeToClosest > thrownReactTicks
-        return false
-    
-    var missX = offsetX - flyX * timeToClosest
-    var missY = offsetY - flyY * timeToClosest
-    
-    if point_distance(0, 0, missX, missY) > thrownHitRadius
+    if !touching && !onTarget
         return false
     
     if is_undefined(decision)
     {
         decision = scr_pizza_thrown_decide()
         thrownSeen[$ key] = decision
-        catching = decision == "catch" && state == PizzaStates.CHASE
     }
     
-    if decision == "dodge" && timeToClosest <= thrownDodgeTicks
+    var catching = decision == "catch" && state == PizzaStates.CHASE
+    
+    if decision == "dodge" && (touching || timeToClosest <= thrownDodgeTicks)
     {
         scr_pizza_dodge_start(flyX, flyY, missX, missY)
         return true
@@ -142,7 +135,7 @@ function scr_pizza_thrown_check(baddie)
         return true
     }
     
-    if !catching && timeToClosest <= 1
+    if !catching && (touching || timeToClosest <= 1)
     {
         scr_pizza_thrown_hit(baddie)
         return true

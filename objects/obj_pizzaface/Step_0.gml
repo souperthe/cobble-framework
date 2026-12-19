@@ -41,8 +41,4 @@ var moveY = lengthdir_y(moveSpeed, moveDirection)
 x += moveX
 y += moveY
 
-
-if place_meeting(x, y, playerTarget)
-{
-    game_end()
-}
+scr_pizza_player_catch()

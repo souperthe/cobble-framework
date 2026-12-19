@@ -41,6 +41,7 @@ function scr_enums()
         CROUCH,
         BACKTOHUB,
         PARRY,
+        TIMESUP,
         _length
     }
     
@@ -142,7 +143,12 @@ function scr_enums()
         SOLID,
         SLOPE
     }
-
+    
+    enum Challenge
+    {
+        NONE,
+        SHOWTIME
+    }
 
     return;
 }

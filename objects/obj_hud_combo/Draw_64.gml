@@ -1,3 +1,5 @@
+if !scr_hud_should_draw() exit;
+
 var comboX = (obj_hud_tv.tvX + comboPositionX)
 var comboY = (obj_hud_tv.tvY + 117 + comboPositionY)
 var minX = comboX - 56

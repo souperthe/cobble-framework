@@ -1,3 +1,5 @@
+if !scr_hud_should_draw() exit;
+
 var title = floor(titleCombo / 2)
 var titleX = obj_hud_tv.tvX
 var titleY = (obj_hud_tv.tvY + 148) + titleOffset

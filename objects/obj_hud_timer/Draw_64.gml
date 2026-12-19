@@ -1,3 +1,5 @@
+if !scr_hud_should_draw() exit;
+
 if !global.panic
 {
     
@@ -44,7 +46,9 @@ if barFillPosition > 0
 
 draw_sprite(spr_timer_bar, 0, timerX, timerY)
 draw_sprite(johnSprite, johnIndex, timerX + 13 + barPosition, timerY + 20)
-draw_sprite(pizzaFaceSprite, pizzaFaceIndex, timerX + 320, timerY + 10)
+
+if global.challenge == Challenge.NONE
+    draw_sprite(pizzaFaceSprite, pizzaFaceIndex, timerX + 320, timerY + 10)
 
 var panicTime = floor(global.panicTime / 60)
 var panicMinutes = panicTime div 60

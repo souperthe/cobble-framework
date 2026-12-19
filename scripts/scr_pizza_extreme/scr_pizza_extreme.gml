@@ -200,6 +200,18 @@ function scr_pizza_off_screen(pointX, pointY)
     return !point_in_rectangle(pointX, pointY, viewLeft, viewTop, viewRight, viewBottom)
 }
 
+/// @self obj_pizzaface
+function scr_pizza_player_catch()
+{
+    
+    if !place_meeting(x, y, playerTarget)
+        return;
+
+    room_goto(rm_timesup)
+
+    return
+}
+
 /// @return {Bool}
 /// @self obj_pizzaface
 function scr_pizza_player_leaving()

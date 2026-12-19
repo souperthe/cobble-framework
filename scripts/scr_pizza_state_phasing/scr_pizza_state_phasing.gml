@@ -37,6 +37,7 @@ function scr_pizza_state_phasing()
         return;
     
     scr_pizza_state_phasing_exit()
+    scr_pizza_player_catch()
     return;
 }
 

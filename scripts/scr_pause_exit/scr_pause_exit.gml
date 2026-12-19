@@ -1,7 +1,11 @@
 function scr_pause_exit()
 {
-    obj_pause.pauseExit()
-    obj_pause.paused = false
+    
+    if obj_pause.paused
+    {
+        obj_pause.pauseExit()
+        obj_pause.paused = false
+    }
     
     if instance_exists(obj_room_warp)
         return;

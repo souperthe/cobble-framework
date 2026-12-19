@@ -11,6 +11,11 @@ slam = function()
     super_sound_oneshot(x, y, sfx_groundpound)
     image_index = 0
     obj_camera.shake(10, 1)
+    
+    if global.challenge != Challenge.SHOWTIME
+        return;
+    
+    obj_hud_timer.panicStarted()
     return
 }
 

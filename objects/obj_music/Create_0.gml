@@ -43,6 +43,52 @@ musicLibraryAddSecretEntry = function(targetRoom, targetSong, songFade)
     return
 }
 
+/// @param {Real} fadeTime
+musicStop = function(fadeTime = 0)
+{
+    if !audio_exists(musicInstanceCurrent)
+    {
+        musicInstanceCurrent = -1
+        return
+    }
+    
+    if fadeTime <= 0
+    {
+        audio_stop_sound(musicInstanceCurrent)
+    }
+    else
+    {
+        audio_sound_gain(musicInstanceCurrent, 0, fadeTime)
+        musicDebris.add(musicInstanceCurrent)
+    }
+    
+    musicInstanceCurrent = -1
+    return
+}
+
+/// @param {Asset.GMSound} song
+/// @param {Real} fadeTime
+/// @param {Real} trackPosition
+/// @param {Bool} loop
+/// @return {Id.Sound}
+musicPlay = function(song, fadeTime = 0, trackPosition = 0, loop = true)
+{
+    musicStop(fadeTime)
+    
+    if fadeTime <= 0
+    {
+        musicInstanceCurrent = audio_play_sound_on(musicEmitter, song, loop, 0)
+    }
+    else
+    {
+        musicInstanceCurrent = audio_play_sound_on(musicEmitter, song, loop, 0, 0)
+        audio_sound_gain(musicInstanceCurrent, 1, fadeTime)
+    }
+    
+    audio_sound_set_track_position(musicInstanceCurrent, trackPosition)
+    return musicInstanceCurrent
+}
+
 scr_music_data()
 scr_music_magnets_data()
 
@@ -54,11 +100,9 @@ lapMusic = [
 
 musicPanicStart = function()
 {
-    audio_stop_sound(musicInstanceCurrent)
-    
     var panicMusic = lapMusic[0]
     
-    musicInstanceCurrent = audio_play_sound_on(musicEmitter, panicMusic, true, 0)
+    musicPlay(panicMusic)
     musicMagnetState = 0
     return
 }
@@ -76,13 +120,6 @@ musicPanicStartLap = function()
     
     var lapSong = lapMusic[lapIndex]
     
-    var musicInstanceOld = musicInstanceCurrent
-    
-    audio_sound_gain(musicInstanceOld, 0, 500)
-    musicDebris.add(musicInstanceOld)
-    
-    musicInstanceCurrent = audio_play_sound_on(musicEmitter, lapSong, true, 0, 0)
-    audio_sound_gain(musicInstanceCurrent, 1, 500)
-    
+    musicPlay(lapSong, 500)
     return
 }

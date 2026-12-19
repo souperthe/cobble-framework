@@ -61,6 +61,7 @@ function scr_globals()
     
     global.cheatAlwaysSuperTaunt = false
     
+    global.challenge = Challenge.NONE
     
     global.shaderAfterimageColor = shd_afterimage_color
     global.shaderAfterimageColorRed = shader_get_uniform(global.shaderAfterimageColor, "red")

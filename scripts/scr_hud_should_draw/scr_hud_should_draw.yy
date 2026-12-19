@@ -1,0 +1,13 @@
+{
+  "$GMScript":"v1",
+  "%Name":"scr_hud_should_draw",
+  "isCompatibility":false,
+  "isDnD":false,
+  "name":"scr_hud_should_draw",
+  "parent":{
+    "name":"HUD",
+    "path":"folders/Scripts/HUD.yy",
+  },
+  "resourceType":"GMScript",
+  "resourceVersion":"2.0",
+}

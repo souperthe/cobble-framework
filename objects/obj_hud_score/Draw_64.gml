@@ -1,3 +1,5 @@
+if !scr_hud_should_draw() exit;
+
 scoreX = 131 + random_range(-collectShake, collectShake)
 scoreY = (70 + scoreYOffset) + random_range(-collectShake, collectShake)
 collectReal = real(collectVisual)

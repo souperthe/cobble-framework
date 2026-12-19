@@ -28,5 +28,6 @@ function scr_pizza_state_catch()
         return;
     
     scr_pizza_catch_release()
+    scr_pizza_player_catch()
     return;
 }

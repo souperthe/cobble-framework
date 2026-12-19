@@ -1,3 +1,5 @@
+if !scr_hud_should_draw() exit;
+
 var rankIndex = 0
 var rankX = 273 + random_range(-obj_hud_score.collectShake, obj_hud_score.collectShake)
 var rankY = (58 + obj_hud_score.scoreYOffset) + random_range(-obj_hud_score.collectShake, obj_hud_score.collectShake)

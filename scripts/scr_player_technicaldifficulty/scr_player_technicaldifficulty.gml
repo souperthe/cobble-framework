@@ -1,8 +1,11 @@
 /// @self obj_player
 function scr_player_technicaldifficulty()
 {
-    if stateCurrentEnum == PlayerStates.UNINITIALIZED
-        return
+    static statesIgnore = [PlayerStates.UNINITIALIZED, PlayerStates.TIMESUP]
+    
+    
+    if array_contains(statesIgnore, stateCurrentEnum)
+        return;
     
     if y < room_height + 300
     {

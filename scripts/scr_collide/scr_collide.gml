@@ -9,6 +9,7 @@ function scr_collide()
     {
         y += velocityY;
         x += velocityX;
+        velocityY += grav
         return;
     }
     

@@ -2,7 +2,7 @@ function scr_reset()
 {
     
     
-    audio_stop_sound(obj_music.musicInstanceCurrent)
+    obj_music.musicStop()
     audio_group_stop_all(audiogroup_sfx)
     
     var destroyIfExists = [obj_pizzaface, obj_hud_comboend, obj_hud_combomilestone]
