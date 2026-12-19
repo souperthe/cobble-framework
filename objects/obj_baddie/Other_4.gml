@@ -1,3 +1,6 @@
+if stateCurrent == BaddieStates.PIZZAFACEORBIT
+    exit;
+
 if scr_save_room_contains(id)
 {
     instance_destroy()

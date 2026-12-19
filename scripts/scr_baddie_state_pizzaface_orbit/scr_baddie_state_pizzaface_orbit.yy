@@ -1,0 +1,13 @@
+{
+  "$GMScript":"v1",
+  "%Name":"scr_baddie_state_pizzaface_orbit",
+  "isCompatibility":false,
+  "isDnD":false,
+  "name":"scr_baddie_state_pizzaface_orbit",
+  "parent":{
+    "name":"Baddie",
+    "path":"folders/Scripts/Baddie.yy",
+  },
+  "resourceType":"GMScript",
+  "resourceVersion":"2.0",
+}

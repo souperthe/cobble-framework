@@ -25,6 +25,7 @@ function scr_pizza_abilities_get()
 {
     
     var abilityPhase = scr_pizza_ability_make("phase", 240)
+    var abilitySwarm = scr_pizza_ability_make("swarm", 900)
 
-    return [abilityPhase]
+    return [abilityPhase, abilitySwarm]
 }

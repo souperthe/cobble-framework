@@ -60,7 +60,8 @@ function scr_enums()
         THROWN,
         CHASE,
         ATTACK,
-        ESCAPESPAWN
+        ESCAPESPAWN,
+        PIZZAFACEORBIT
     }
     
     enum BackgroundType {
@@ -127,7 +128,9 @@ function scr_enums()
         DOOR,
         CHASE,
         PHASEWINDUP,
-        PHASING
+        PHASING,
+        SWARMWINDUP,
+        SWARM
     }
     
     enum CellType {

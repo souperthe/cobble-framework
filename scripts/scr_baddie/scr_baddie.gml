@@ -71,6 +71,9 @@ function scr_baddie_create_bounding_box()
     if stateCurrent == BaddieStates.THROWN
         return;
     
+    if stateCurrent == BaddieStates.PIZZAFACEORBIT
+        return;
+    
     boundingBox = instance_create_depth(x, y, depth, obj_baddie_box)
     boundingBox.image_speed = 0
     boundingBox.baddieInstance = id
@@ -89,6 +92,7 @@ function scr_baddie_define_states()
     stateLibrary[BaddieStates.SCREAM] = scr_baddie_state_scream
     stateLibrary[BaddieStates.KNOCKED] = scr_baddie_state_knocked
     stateLibrary[BaddieStates.ESCAPESPAWN] = scr_baddie_state_escapespawn
+    stateLibrary[BaddieStates.PIZZAFACEORBIT] = scr_baddie_state_pizzaface_orbit
     
     return
 }

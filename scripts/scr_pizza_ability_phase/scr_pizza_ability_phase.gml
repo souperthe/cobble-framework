@@ -40,6 +40,9 @@ function scr_pizza_phase_init(ability)
 /// @self obj_pizzaface
 function scr_pizza_phase_check(ability)
 {
+    if state != PizzaStates.CHASE
+        return false
+    
     var detour = !following || (detourLength > chaseDistance * phaseDetour && detourLength - chaseDistance > phaseDetourMin)
     var wantsPhase = (losBlockedTicks >= phaseBlockedTicks && detour) || losBlockedTicks >= phaseStuckTicks
     

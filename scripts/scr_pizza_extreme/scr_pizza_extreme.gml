@@ -20,6 +20,8 @@ function scr_pizza_extreme_create()
     stateLibrary[PizzaStates.CHASE] = scr_pizza_state_chase
     stateLibrary[PizzaStates.PHASEWINDUP] = scr_pizza_state_phase_windup
     stateLibrary[PizzaStates.PHASING] = scr_pizza_state_phasing
+    stateLibrary[PizzaStates.SWARMWINDUP] = scr_pizza_state_swarm_windup
+    stateLibrary[PizzaStates.SWARM] = scr_pizza_state_swarm
     
     abilities = scr_pizza_abilities_get()
     
@@ -109,6 +111,7 @@ function scr_pizza_extreme_step()
     if scr_pizza_player_frozen()
     {
         scr_pizza_coast_to_stop()
+        scr_pizza_swarm_hold()
         return;
     }
     
@@ -126,10 +129,13 @@ function scr_pizza_extreme_step()
 function scr_pizza_extreme_room_start()
 {
     if state != PizzaStates.DOOR
+    {
         phaseCarried = scr_pizza_phase_carry()
+        swarmCarried = scr_pizza_swarm_carry()
+    }
     
     scr_pizza_phase_reset()
-    throwEnabled = is_undefined(phaseCarried)
+    throwEnabled = is_undefined(phaseCarried) && !swarmCarried
     image_alpha = 0
     x = playerTarget.x
     y = playerTarget.y

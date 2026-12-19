@@ -1,0 +1,26 @@
+{
+  "$GMSound":"v2",
+  "%Name":"sfx_pizzaface_swarm_loop",
+  "audioGroupId":{
+    "name":"audiogroup_sfx",
+    "path":"audiogroups/audiogroup_sfx",
+  },
+  "bitDepth":1,
+  "channelFormat":1,
+  "compression":0,
+  "compressionQuality":4,
+  "conversionMode":0,
+  "duration":2.4,
+  "exportDir":"",
+  "name":"sfx_pizzaface_swarm_loop",
+  "parent":{
+    "name":"Pizzaface",
+    "path":"folders/Sound/SFX/Enemy/Pizzaface.yy",
+  },
+  "preload":false,
+  "resourceType":"GMSound",
+  "resourceVersion":"2.0",
+  "sampleRate":44100,
+  "soundFile":"sfx_pizzaface_swarm_loop.wav",
+  "volume":0.57,
+}
