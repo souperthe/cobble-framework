@@ -21,12 +21,14 @@ audio_sound_pitch(musicInstanceCurrent, musicFinalPitch)
 
 
 var musicIndex = audio_sound_get_asset(musicInstanceCurrent)
+var musicName = audio_get_name(musicIndex)
 
-if !struct_exists(musicMagnetLibrary, string(musicIndex))
+if !struct_exists(musicMagnetLibrary, musicName)
     exit
 
-var musicMagnets = musicMagnetLibrary[$ musicIndex]
-var musicMagnetCurrent = musicMagnets[musicMagnetState]
+var musicMagnets = musicMagnetLibrary[$ musicName]
+var musicMagnetIndex = min(musicMagnetState, array_length(musicMagnets) - 1)
+var musicMagnetCurrent = musicMagnets[musicMagnetIndex]
 
 var musicPosition = audio_sound_get_track_position(musicInstanceCurrent)
 
