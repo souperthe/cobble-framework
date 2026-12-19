@@ -1,5 +1,3 @@
-extreme = true
-
 moveSpeed = 8
 emitter = super_sound_create_emitter()
 freeze = false
@@ -33,6 +31,3 @@ scaleY = 1
 afterImageColor = c_red
 
 alarm[0] = 1
-
-if extreme
-    scr_pizza_extreme_create()

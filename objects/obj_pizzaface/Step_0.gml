@@ -8,18 +8,7 @@ if freeze || instance_exists(obj_ghostcollectibles)
 {
     x = -200
     y = -200
-    
-    if extreme
-        scr_pizza_swarm_hold()
-    
     exit
-}
-
-
-if extreme
-{
-    scr_pizza_extreme_step()
-    exit;
 }
 
 if array_contains(playerStatesFreeze, playerTarget.stateCurrentEnum)
@@ -41,4 +30,5 @@ var moveY = lengthdir_y(moveSpeed, moveDirection)
 x += moveX
 y += moveY
 
-scr_pizza_player_catch()
+if place_meeting(x, y, playerTarget)
+    room_goto(rm_timesup)
