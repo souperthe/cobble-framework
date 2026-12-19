@@ -4,6 +4,7 @@ musicLibrary = {}
 musicSecretLibrary = {}
 
 musicInstanceCurrent = -1
+musicAssetCurrent = -1
 musicInstancePitch = 1
 musicInstanceSecretPitch = 1
 musicInstanceJohn = -1
@@ -52,6 +53,7 @@ musicStop = function(fadeTime = 0)
     if !audio_exists(musicInstanceCurrent)
     {
         musicInstanceCurrent = -1
+        musicAssetCurrent = -1
         return
     }
     
@@ -66,6 +68,7 @@ musicStop = function(fadeTime = 0)
     }
     
     musicInstanceCurrent = -1
+    musicAssetCurrent = -1
     return
 }
 
@@ -88,6 +91,7 @@ musicPlay = function(song, fadeTime = 0, trackPosition = 0, loop = true)
         audio_sound_gain(musicInstanceCurrent, 1, fadeTime)
     }
     
+    musicAssetCurrent = song
     audio_sound_set_track_position(musicInstanceCurrent, trackPosition)
     return musicInstanceCurrent
 }

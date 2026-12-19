@@ -20,8 +20,10 @@ var musicFinalPitch = musicInstancePitch * musicInstanceSecretPitch
 audio_sound_pitch(musicInstanceCurrent, musicFinalPitch)
 
 
-var musicIndex = audio_sound_get_asset(musicInstanceCurrent)
-var musicName = audio_get_name(musicIndex)
+if musicAssetCurrent == -1
+    exit
+
+var musicName = audio_get_name(musicAssetCurrent)
 
 if !struct_exists(musicMagnetLibrary, musicName)
     exit
@@ -32,7 +34,10 @@ var musicMagnetCurrent = musicMagnets[musicMagnetIndex]
 
 var musicPosition = audio_sound_get_track_position(musicInstanceCurrent)
 
-if musicPosition < musicMagnetCurrent.positionEnd && musicPosition > musicMagnetCurrent.positionStart
+if musicPosition < 0
+    exit
+
+if musicPosition < musicMagnetCurrent.positionEnd && musicPosition >= musicMagnetCurrent.positionStart
     exit
 
 var musicPositionTarget = musicMagnetCurrent.positionStart
@@ -41,7 +46,7 @@ if musicPosition >= musicMagnetCurrent.positionEnd
     musicPositionTarget = musicMagnetCurrent.positionLoop + musicPosition - musicMagnetCurrent.positionEnd
 
 var musicInstanceOld = musicInstanceCurrent
-musicInstanceCurrent = audio_play_sound_on(musicEmitter, musicIndex, false, 0, 0)
+musicInstanceCurrent = audio_play_sound_on(musicEmitter, musicAssetCurrent, false, 0, 0)
 
 audio_sound_pitch(musicInstanceCurrent, musicFinalPitch)
 audio_sound_gain(musicInstanceOld, 0, musicMagnetCurrent.transitionTime)

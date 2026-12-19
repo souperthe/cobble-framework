@@ -11,7 +11,7 @@ else
 if roomSecretMusic != undefined
 {
     musicLastPosition = audio_sound_get_track_position(musicInstanceCurrent)
-    musicLastAsset = audio_sound_get_asset(musicInstanceCurrent)
+    musicLastAsset = musicAssetCurrent
     musicLastLoop = audio_sound_get_loop(musicInstanceCurrent)
     
     var musicSoundAveragePosition = audio_sound_get_average_position(musicInstanceCurrent)
@@ -46,7 +46,7 @@ if roomMusic == undefined
 if global.panic
     exit
 
-if audio_sound_get_asset(musicInstanceCurrent) == roomMusic.song
+if musicAssetCurrent == roomMusic.song && audio_is_playing(musicInstanceCurrent)
     exit 
 
 
