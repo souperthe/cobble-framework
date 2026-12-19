@@ -12,11 +12,34 @@ function scr_pizza_throw_init()
     throwEnabled = true
     throwAfterPhase = 45
     throwColor = c_red
+    throwPitch = 1
+    throwWindupSound = sfx_pizzaface_throw_windup
+    throwFlashes = 0
+    throwFlashPitchStep = 0.08
+    
+    lobChance = 0.4
+    lobObjects = [obj_baddie_forknight, obj_baddie_minijohn]
+    lobMaxAlive = 3
+    lobStunTicks = 40
+    lobStunMin = 10
+    lobStunSafety = 12
+    lobFlightTicks = [42, 54, 66]
+    lobLeadMin = 180
+    lobLeadMax = 900
+    lobLeadMargin = 96
+    lobLeadStep = 48
+    lobArmHeight = 96
+    lobHeightTolerance = 160
+    lobGravity = 0.5
+    lobColor = c_orange
+    lobPitch = 0.85
+    lobbed = []
     
     throwTime = throwDelayFirst
     throwWinding = 0
     
-    throws = [scr_pizza_throw_projectile]
+    throws = [scr_pizza_throw_projectile, scr_pizza_throw_lob]
+    throwPicked = scr_pizza_throw_projectile
 
     return
 }
@@ -88,8 +111,30 @@ function scr_pizza_throw_update()
     if throwTime > 0
         return;
     
+    scr_pizza_throw_pick()
     throwWinding = throwWindup
-    super_sound_oneshot_emitter(emitter, sfx_superjumpprep, 1.35)
+    throwFlashes = 0
+    return
+}
+
+/// @self obj_pizzaface
+function scr_pizza_throw_pick()
+{
+    throwPicked = scr_pizza_throw_projectile
+    throwColor = c_red
+    throwPitch = 1
+    throwWindupSound = sfx_pizzaface_throw_windup
+    
+    if random(1) >= lobChance
+        return;
+    
+    if !scr_pizza_lob_allowed()
+        return;
+    
+    throwPicked = scr_pizza_throw_lob
+    throwColor = lobColor
+    throwPitch = lobPitch
+    throwWindupSound = sfx_pizzaface_throw_windup_lob
     return
 }
 
@@ -100,6 +145,13 @@ function scr_pizza_throw_winding()
     
     var flashFrame = throwWinding div 3
     var flashOn = flashFrame mod 2 == 0
+    var flashStarted = flashOn && ((throwWinding + 1) div 3 != flashFrame || throwWinding == throwWindup - 1)
+    
+    if flashStarted
+    {
+        super_sound_oneshot_emitter(emitter, throwWindupSound, 1 + throwFlashPitchStep * throwFlashes)
+        throwFlashes++
+    }
     
     if phaseOutTimer <= 0
         image_blend = flashOn ? throwColor : c_white
@@ -119,7 +171,7 @@ function scr_pizza_throw_winding()
 /// @self obj_pizzaface
 function scr_pizza_thrown()
 {
-    super_sound_oneshot_emitter(emitter, sfx_swing, 0.7 * random_pitch())
+    super_sound_oneshot_emitter(emitter, sfx_pizzaface_throw, throwPitch * random_pitch())
     return
 }
 
@@ -127,12 +179,23 @@ function scr_pizza_thrown()
 /// @self obj_pizzaface
 function scr_pizza_throw_release()
 {
+    if throwPicked()
+    {
+        scr_pizza_thrown()
+        return true;
+    }
+    
+    throwPitch = 1
+    
     var throwsShuffled = array_shuffle(throws)
     var throwsLength = array_length(throwsShuffled)
     
     for (var index = 0; index < throwsLength; index++)
     {
         var throwCallback = throwsShuffled[index]
+        
+        if throwCallback == throwPicked
+            continue
         
         if throwCallback()
         { 
