@@ -52,12 +52,6 @@ if global.panicTime > 0
 }
 else {
     
-    if global.challenge == Challenge.SHOWTIME
-    {
-        room_goto(rm_timesup)
-        exit;
-    }
-    
     if pizzaFaceSprite == spr_timer_pizzaface1
     {
         pizzaFaceSprite = spr_timer_pizzaface2

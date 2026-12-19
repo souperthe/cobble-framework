@@ -143,12 +143,6 @@ function scr_enums()
         SOLID,
         SLOPE
     }
-    
-    enum Challenge
-    {
-        NONE,
-        SHOWTIME
-    }
 
     return;
 }
