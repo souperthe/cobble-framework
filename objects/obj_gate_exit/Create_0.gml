@@ -17,6 +17,9 @@ slam = function()
     
     scr_level_timer_start()
     obj_hud_timer.panicStarted()
+    obj_music.musicShowtimeStart()
+    var pizzafaceShowtime = instance_create_depth(0, 0, 0, obj_pizzaface)
+    pizzafaceShowtime.extreme = true
     return
 }
 

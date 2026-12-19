@@ -2,7 +2,7 @@ var roomName = room_get_name(room)
 var roomMusic = struct_get(musicLibrary, roomName)
 var roomSecretMusic = struct_get(musicSecretLibrary, roomName)
 
-if instance_exists(obj_hungryjohn)
+if instance_exists(obj_hungryjohn) && !musicShowtime
     musicInstanceJohn = audio_play_sound_on(musicEmitter, mu_dungeondepth, 0, true, 0)
 else
     audio_stop_sound(musicInstanceJohn)
@@ -36,6 +36,9 @@ if musicInstanceSecret != undefined
     musicInstanceSecret = undefined
     exit
 }
+
+if musicShowtime
+    exit
 
 if roomMusic == undefined
     exit

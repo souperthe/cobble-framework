@@ -10,7 +10,7 @@
   "compression":3,
   "compressionQuality":4,
   "conversionMode":0,
-  "duration":252.8433,
+  "duration":214.93553,
   "exportDir":"",
   "name":"mu_showtime",
   "parent":{
@@ -21,6 +21,6 @@
   "resourceType":"GMSound",
   "resourceVersion":"2.0",
   "sampleRate":44100,
-  "soundFile":"mu_showtime.wav",
+  "soundFile":"mu_showtime.mp3",
   "volume":1.0,
 }

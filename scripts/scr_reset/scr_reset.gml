@@ -30,6 +30,8 @@ function scr_reset()
     }
     
     obj_music.secretEntering = false
+    obj_music.showtimeEntering = false
+    obj_music.musicShowtime = false
     obj_music.musicInstancePitch = 1
     obj_music.musicInstanceSecretPitch = 1
     

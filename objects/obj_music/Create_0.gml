@@ -16,6 +16,9 @@ musicEmitter = audio_emitter_create()
 audio_emitter_bus(musicEmitter, global.busMusic)
 
 secretEntering = false
+showtimeEntering = false
+musicShowtime = false
+musicShowtimeFadeTime = 1500
 
 musicMagnetLibrary = {}
 musicMagnetState = 0
@@ -98,8 +101,28 @@ lapMusic = [
     mu_tarragon
 ]
 
+musicShowtimeEnter = function()
+{
+    musicStop()
+    return
+}
+
+musicShowtimeStart = function()
+{
+    showtimeEntering = false
+    musicShowtime = true
+    musicInstanceSecretPitch = 1
+    
+    musicPlay(mu_showtime)
+    musicMagnetState = 0
+    return
+}
+
 musicPanicStart = function()
 {
+    if musicShowtime
+        return;
+    
     var panicMusic = lapMusic[0]
     
     musicPlay(panicMusic)
@@ -109,6 +132,9 @@ musicPanicStart = function()
 
 musicPanicStartLap = function()
 {
+    
+    if musicShowtime
+        return;
     
     var lapIndex = global.panicLap
     var lapMusicLength = array_length(lapMusic)

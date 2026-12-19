@@ -56,6 +56,9 @@ function scr_player_state_enterlevel_step()
             image_index = 0
             sprite_index = spriteGet("walkfront")
             scaleX = 1
+            
+            if global.challenge == Challenge.SHOWTIME
+                obj_music.musicShowtimeEnter()
         }
         
         if sprite_index == spriteGet("walkfront") && is_sprite_finished()

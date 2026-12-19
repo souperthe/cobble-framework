@@ -10,7 +10,7 @@ if !audio_exists(musicInstanceCurrent)
 var pitchStep = 0.01
 var pitchTarget = 1
 
-if secretEntering
+if secretEntering || showtimeEntering
     pitchTarget = 0.1
 
 musicInstanceSecretPitch = approach(musicInstanceSecretPitch, pitchTarget, pitchStep)
@@ -33,10 +33,16 @@ var musicPosition = audio_sound_get_track_position(musicInstanceCurrent)
 if musicPosition < musicMagnetCurrent.positionEnd && musicPosition > musicMagnetCurrent.positionStart
     exit
 
-var musicInstanceOld = musicInstanceCurrent
-musicInstanceCurrent = audio_play_sound_on(musicEmitter, musicIndex, false, 0)
+var musicPositionTarget = musicMagnetCurrent.positionStart
 
+if musicPosition >= musicMagnetCurrent.positionEnd
+    musicPositionTarget = musicMagnetCurrent.positionLoop + musicPosition - musicMagnetCurrent.positionEnd
+
+var musicInstanceOld = musicInstanceCurrent
+musicInstanceCurrent = audio_play_sound_on(musicEmitter, musicIndex, false, 0, 0)
+
+audio_sound_pitch(musicInstanceCurrent, musicFinalPitch)
 audio_sound_gain(musicInstanceOld, 0, musicMagnetCurrent.transitionTime)
 audio_sound_gain(musicInstanceCurrent, 1, musicMagnetCurrent.transitionTime)
-audio_sound_set_track_position(musicInstanceCurrent, musicMagnetCurrent.positionStart)
+audio_sound_set_track_position(musicInstanceCurrent, musicPositionTarget)
 musicDebris.add(musicInstanceOld)
