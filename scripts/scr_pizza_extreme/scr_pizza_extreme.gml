@@ -26,7 +26,7 @@ function scr_pizza_extreme_create()
     
     abilties = scr_pizza_abilties_get()
     
-    speedMin = 6
+    speedMin = 4.75
     speedMax = 16
     
     rubberNear = 96
@@ -50,7 +50,7 @@ function scr_pizza_extreme_create()
     aggression = 0
     aggressionTicks = 0
     aggressionRampTicks = 10800
-    aggressionMax = 0.5
+    aggressionMax = 0.25
     
     catchupRate = 0.012
     catchupMax = 29 

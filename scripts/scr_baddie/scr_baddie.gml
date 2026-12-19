@@ -202,12 +202,28 @@ function scr_baddie_hurtbox(offsetX, offsetY, radius)
     var boxX = x + (scaleX * offsetX)
     var boxY = y + offsetY
     var boxPlayer = collision_circle(boxX, boxY, radius, obj_player, false, true)
+    var boxParry = collision_circle(boxX, boxY, radius, obj_parry_box, false, true)
+    
+    if boxParry
+    {
+        
+        var player = boxParry.player
+        
+        with player
+            scr_player_parry(other.x, other.y)
+        
+        killedFromX = player.x
+        killedFromY = player.y
+        instance_destroy()
+        return
+    }
     
     with boxPlayer
     {
         
         if scr_player_hurt(other.id)
             other.signalHurtPlayer.fire()
+        
     }
     return
 }

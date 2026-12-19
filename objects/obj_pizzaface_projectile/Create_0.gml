@@ -16,6 +16,8 @@ seenOnScreen = false
 offscreenMargin = 96
 alarm[0] = 2
 
+parried = false
+
 
 playerDestroyStates = [
     PlayerStates.MACH3, 

@@ -40,6 +40,7 @@ function scr_enums()
         NOCLIP,
         CROUCH,
         BACKTOHUB,
+        PARRY,
         _length
     }
     

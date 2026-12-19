@@ -2,9 +2,9 @@
 function scr_pizza_throw_init()
 {
     throwDelayFirst = 150
-    throwDelayMin = 110
-    throwDelayMax = 200
-    throwSpeed = 31
+    throwDelayMin = 160
+    throwDelayMax = 250
+    throwSpeed = 25
     throwWindup = 20
     throwLeadMax = 40
     throwRangeMin = 160
@@ -78,6 +78,9 @@ function scr_pizza_throw_update()
         scr_pizza_throw_winding()
         return;
     }
+    
+    if scr_pizza_off_screen(x, y)
+        return;
     
     throwTime--
     

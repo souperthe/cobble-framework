@@ -5,8 +5,8 @@ function scr_pizza_throw_projectile()
     var throwX = lengthdir_x(throwSpeed, throwDirection)
     var throwY = lengthdir_y(throwSpeed, throwDirection)
     
-    velocityX -= throwX * 0.3
-    velocityY -= throwY * 0.3
+    velocityX -= throwX * 0.6
+    velocityY -= throwY * 0.6
     
     var throwProjectile = instance_create_depth(x, y, depth + 1, obj_pizzaface_projectile)
     throwProjectile.velocityX = throwX

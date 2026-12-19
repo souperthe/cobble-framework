@@ -49,6 +49,8 @@ function scr_effects_get()
     effectsLibrary[$ "supertaunt_4"] = new Effect(spr_effect_supertaunt_4, 0.35)
     effectsLibrary[$ "supertaunt_5"] = new Effect(spr_effect_supertaunt_5, 0.35)
     
+    effectsLibrary[$ "parry"] = new Effect(spr_effect_parry, 0.35)
+    
     return effectsLibrary
 }
 

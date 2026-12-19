@@ -6,8 +6,20 @@ y += velocityY
 lifeTicks--
 
 var playerTouching = instance_place(x, y, obj_player)
+var parryTouching = instance_place(x, y, obj_parry_box)
 
-if (playerTouching != noone)
+if parryTouching and !parried
+{
+    
+    with parryTouching.player
+        scr_player_parry(other.x, other.y)
+    
+    velocityX = -velocityX
+    velocityY = -velocityY
+    parried = true
+}
+
+if (playerTouching != noone) and !parried
 {
     
     if !array_contains(playerDestroyStates, playerTouching.stateCurrentEnum)

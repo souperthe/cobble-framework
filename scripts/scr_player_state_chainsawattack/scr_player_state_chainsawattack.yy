@@ -6,7 +6,7 @@
   "name":"scr_player_state_chainsawattack",
   "parent":{
     "name":"Chainsaw",
-    "path":"folders/Scripts/Player/States/Chainsaw.yy",
+    "path":"folders/Scripts/Player/States/Freefall/Chainsaw.yy",
   },
   "resourceType":"GMScript",
   "resourceVersion":"2.0",

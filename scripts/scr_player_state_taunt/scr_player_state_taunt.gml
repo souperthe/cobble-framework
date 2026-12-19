@@ -8,6 +8,9 @@ function scr_player_state_taunt_enter(enterMessage)
     
     tauntTimer = 20
     
+    parryBox = instance_create_depth(x, y, depth, obj_parry_box)
+    parryBox.player = id
+    
     soundTaunt = -1
     
     if (superCharged || global.cheatAlwaysSuperTaunt) && check_input("up", true)

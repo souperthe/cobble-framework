@@ -8,4 +8,4 @@ scr_baddie_step()
 if stateCurrent != BaddieStates.WALK
     exit;
 
-scr_baddie_hurtbox(30, 28, 25)
+scr_baddie_hurtbox(30, 22, 25)
