@@ -13,13 +13,22 @@ function scr_level_enter(levelData)
     return
 }
 
-function scr_level_panic()
+function scr_level_timer_start()
 {
     var levelCurrent = global.levelCurrent
-
-    global.panic = true
+    
     global.panicTime = time_in_frames(levelCurrent.escapeMinutes, levelCurrent.escapeSeconds)
     global.panicTimeMax = global.panicTime
+    global.panicTimerActive = true
+    return
+}
+
+function scr_level_panic()
+{
+    global.panic = true
+    
+    if !global.panicTimerActive
+        scr_level_timer_start()
     
     global.signalPanic.fire()
     

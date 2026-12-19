@@ -1,6 +1,6 @@
 if !scr_hud_should_draw() exit;
 
-if !global.panic
+if !global.panicTimerActive
 {
     
     if surface_exists(barSurface)

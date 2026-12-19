@@ -36,6 +36,7 @@ function scr_globals()
     global.panic = false;
     global.panicTime = 0
     global.panicTimeMax = 0
+    global.panicTimerActive = false
     global.panicLap = 0
     global.panicMinutes = 0
     global.panicSeconds = 0

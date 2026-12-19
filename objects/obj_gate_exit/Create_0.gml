@@ -15,6 +15,7 @@ slam = function()
     if global.challenge != Challenge.SHOWTIME
         return;
     
+    scr_level_timer_start()
     obj_hud_timer.panicStarted()
     return
 }

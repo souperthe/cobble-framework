@@ -27,4 +27,13 @@ panicStarted = function()
 }
 
 
-global.signalPanic.connect(panicStarted)
+panicSignalled = function()
+{
+    if global.challenge == Challenge.SHOWTIME
+        return;
+    
+    panicStarted()
+    return
+}
+
+global.signalPanic.connect(panicSignalled)

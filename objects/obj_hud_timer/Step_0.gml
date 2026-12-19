@@ -1,7 +1,7 @@
 if !obj_pacer.tick
     exit
 
-if !global.panic
+if !global.panicTimerActive
 {
     exit
 }

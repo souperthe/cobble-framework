@@ -96,6 +96,7 @@ function scr_reset()
     global.panicLap = 0
     global.panicTime = 5
     global.panicTimeMax = 5
+    global.panicTimerActive = false
     global.panicMinutes = 0
     global.panicSeconds = 0
     

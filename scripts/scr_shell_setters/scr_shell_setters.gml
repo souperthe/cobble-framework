@@ -31,6 +31,7 @@ function sh_set_panic(args)
     if targetEnabled == false
     {
         global.panic = false
+        global.panicTimerActive = false
         return
     }
     
@@ -40,6 +41,7 @@ function sh_set_panic(args)
     global.panic = true
     global.panicTime = time_in_frames(targetMinutes, targetSeconds)
     global.panicTimeMax = global.panicTime
+    global.panicTimerActive = true
     global.signalPanic.fire()
     
     obj_music.musicPanicStart()
