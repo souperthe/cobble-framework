@@ -152,6 +152,37 @@ function scr_pizza_grid_minipillar_open(instance)
     return instance.reverse != global.panic
 }
 
+/// @param {Real} positionX
+/// @param {Real} positionY
+/// @return {Real|Undefined}
+/// @self obj_pizzaface
+function scr_pizza_grid_floor_below(positionX, positionY)
+{
+    if grid == -1
+        return undefined
+    
+    if positionX < 0 || positionX >= room_width
+        return undefined
+    
+    if scr_pizza_grid_cell_blocked(positionX, positionY)
+        return undefined
+    
+    var feet = playerTarget.bbox_bottom - playerTarget.y
+    var cellX = floor(positionX / gridCell)
+    var cellY = floor(positionY / gridCell)
+    var cellsY = ceil(room_height / gridCell)
+    
+    for (var step = 0; step < 12 && cellY + step < cellsY; step++)
+    {
+        if mp_grid_get_cell(grid, cellX, cellY + step) == -1
+            return (cellY + step) * gridCell - feet - 1
+        
+        continue
+    }
+    
+    return undefined
+}
+
 /// @return {Bool}
 /// @self obj_pizzaface
 function scr_pizza_grid_line_clear(fromX, fromY, toX, toY)

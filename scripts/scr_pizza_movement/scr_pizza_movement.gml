@@ -228,3 +228,17 @@ function scr_pizza_coast_to_stop()
     speedCurrent = point_distance(0, 0, velocityX, velocityY)
     return;
 }
+
+
+/// @return {Real}
+/// @self obj_pizzaface
+function scr_pizza_player_side()
+{
+    if abs(playerVelocityX) > 1
+        return sign(playerVelocityX)
+    
+    if playerTarget.scaleX == 0
+        return 1
+    
+    return sign(playerTarget.scaleX)
+}

@@ -53,7 +53,7 @@ function scr_pizza_phase_check(ability)
 /// @self obj_pizzaface
 function scr_pizza_phase_enter(ability)
 {
-    super_sound_oneshot_emitter(emitter, sfx_pizzaface_phasing_enter)
+    super_sound_oneshot_emitter(emitter, sfx_pizzaface_phasing_windup)
     state = PizzaStates.PHASEWINDUP
     stateTimer = phaseWindupTicks
     throwEnabled = false

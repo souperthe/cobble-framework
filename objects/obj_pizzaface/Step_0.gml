@@ -8,6 +8,10 @@ if freeze || instance_exists(obj_ghostcollectibles)
 {
     x = -200
     y = -200
+    
+    if extreme
+        scr_pizza_swarm_hold()
+    
     exit
 }
 

@@ -61,7 +61,8 @@ function scr_enums()
         CHASE,
         ATTACK,
         ESCAPESPAWN,
-        PIZZAFACEORBIT
+        PIZZAFACEORBIT,
+        PIZZAFACELOB
     }
     
     enum BackgroundType {

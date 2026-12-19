@@ -126,6 +126,7 @@ function scr_pizza_state_phasing_enter(ticks)
     image_alpha = phaseAlpha
     
     
+    super_sound_oneshot_emitter(emitter, sfx_pizzaface_phasing_enter)
     audio_stop_sound(phaseLoopInstance)
     phaseLoopInstance = super_sound_loop_emitter(emitter, sfx_pizzaface_phasing_loop)
     return;
@@ -220,7 +221,7 @@ function scr_pizza_phase_resume()
     {
         state = PizzaStates.PHASEWINDUP
         stateTimer = resume.timer
-        super_sound_oneshot_emitter(emitter, sfx_pizzaface_phasing_enter)
+        super_sound_oneshot_emitter(emitter, sfx_pizzaface_phasing_windup)
         return;
     }
     
