@@ -38,6 +38,7 @@ function scr_pizza_extreme_create()
     rubberLeashJump = 1100
     rubberLeashMargin = 160
     rubberMatch = 0.95
+    rubberMatchMin = 0.35
     
     steerAccelerate = 0.05
     steerBrake = 0.14
@@ -50,8 +51,8 @@ function scr_pizza_extreme_create()
     
     aggression = 0
     aggressionTicks = 0
-    aggressionRampTicks = 10800
-    aggressionMax = 0.25
+    aggressionRampTicks = 7200
+    aggressionMax = 0.6
     
     chaseDistance = 0
     

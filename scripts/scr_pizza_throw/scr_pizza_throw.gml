@@ -4,7 +4,12 @@ function scr_pizza_throw_init()
     throwDelayFirst = 150
     throwDelayMin = 160
     throwDelayMax = 250
-    throwSpeed = 25
+    throwSpeedBase = 25
+    throwSpeedOverPlayer = 12
+    throwSpeed = throwSpeedBase
+    throwFastSpeed = 10
+    throwFastSpeedFull = 20
+    throwFastRate = 0.5
     throwWindup = 20
     throwLeadMax = 40
     throwRangeMin = 160
@@ -95,6 +100,10 @@ function scr_pizza_throw_aim(fromX = x, fromY = y)
 /// @self obj_pizzaface
 function scr_pizza_throw_update()
 {
+    var playerSpeed = point_distance(0, 0, playerVelocityX, playerVelocityY)
+    
+    throwSpeed = max(throwSpeedBase, playerSpeed + throwSpeedOverPlayer)
+    
     if !throwEnabled
         return;
     
@@ -107,7 +116,9 @@ function scr_pizza_throw_update()
     if scr_pizza_off_screen(x, y)
         return;
     
-    throwTime--
+    var playerFast = clamp((playerSpeed - throwFastSpeed) / (throwFastSpeedFull - throwFastSpeed), 0, 1)
+    
+    throwTime -= 1 + playerFast * throwFastRate
     
     if throwTime > 0
         return;

@@ -56,7 +56,7 @@ function scr_pizza_rubber_speed(distance)
     
     var playerSpeed = point_distance(0, 0, playerVelocityX, playerVelocityY)
     var pace = clamp((distance - rubberNear) / rubberNear, 0, 1)
-    speedTarget += playerSpeed * rubberMatch * aggression * pace
+    speedTarget += playerSpeed * rubberMatch * max(rubberMatchMin, aggression) * pace
     
     return min(speedTarget, lerp(catchupMax, catchupMaxFull, aggression))
 }
