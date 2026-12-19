@@ -472,7 +472,6 @@
     {"id":{"name":"mu_pause","path":"sounds/mu_pause/mu_pause.yy",},},
     {"id":{"name":"mu_pizzatime","path":"sounds/mu_pizzatime/mu_pizzatime.yy",},},
     {"id":{"name":"mu_secret_solidhouse","path":"sounds/mu_secret_solidhouse/mu_secret_solidhouse.yy",},},
-    {"id":{"name":"mu_showtime","path":"sounds/mu_showtime/mu_showtime.yy",},},
     {"id":{"name":"mu_solidhouse","path":"sounds/mu_solidhouse/mu_solidhouse.yy",},},
     {"id":{"name":"mu_tarragon","path":"sounds/mu_tarragon/mu_tarragon.yy",},},
     {"id":{"name":"mu_timesup","path":"sounds/mu_timesup/mu_timesup.yy",},},
