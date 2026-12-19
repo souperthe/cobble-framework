@@ -9,6 +9,7 @@ function scr_pizza_state_door()
     }
     
     state = PizzaStates.CHASE
+    scr_pizza_phase_resume()
 
     return
 }

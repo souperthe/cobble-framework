@@ -11,6 +11,7 @@ if global.warpDoor == "SECRET" && global.warpSecretId == id
     {
         x = other.x
         y = other.y
+        signalPlacedAtDoor.fire()
     }
     
     active = false

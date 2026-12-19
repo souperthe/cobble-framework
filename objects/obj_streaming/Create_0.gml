@@ -10,7 +10,7 @@ streamGraceStart = 30
 streamGraceTicks = 0 
 streamRoom = -1
 
-streamKeep = [obj_object_cage, obj_ratblock, obj_secretportal_exit, obj_lapportal_exit, obj_ghostcollectibles]
+streamKeep = [obj_object_cage, obj_ratblock, obj_secretportal_exit, obj_lapportal_exit, obj_ghostcollectibles, obj_minipillar]
 
 /// @param {Id.Instance} object
 /// @return {Bool}

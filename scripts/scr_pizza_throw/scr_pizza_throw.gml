@@ -10,6 +10,7 @@ function scr_pizza_throw_init()
     throwRangeMin = 160
     throwRangeMax = 900
     throwEnabled = true
+    throwAfterPhase = 45
     throwColor = c_red
     
     throwTime = throwDelayFirst
@@ -100,15 +101,15 @@ function scr_pizza_throw_winding()
     var flashFrame = throwWinding div 3
     var flashOn = flashFrame mod 2 == 0
     
-    image_blend = c_white
-    
-    if flashOn
-        image_blend = throwColor
+    if phaseOutTimer <= 0
+        image_blend = flashOn ? throwColor : c_white
     
     if throwWinding > 0
         return;
     
-    image_blend = c_white
+    if phaseOutTimer <= 0
+        image_blend = c_white
+    
     throwTime = irandom_range(throwDelayMin, throwDelayMax)
     
     scr_pizza_throw_release()

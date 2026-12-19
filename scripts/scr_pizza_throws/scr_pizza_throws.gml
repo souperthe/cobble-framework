@@ -16,4 +16,4 @@ function scr_pizza_throw_projectile()
     throwProjectile.killedFromY = y
 
     return true
-}
+} 

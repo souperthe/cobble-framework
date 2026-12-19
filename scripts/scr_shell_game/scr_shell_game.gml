@@ -53,3 +53,23 @@ function meta_game_speed() {
 		deferred: false
 	}
 }
+
+function sh_pizza_debug(args)
+{
+    if !variable_global_exists("pizzaDebug")
+        global.pizzaDebug = false
+    
+    global.pizzaDebug = !global.pizzaDebug
+    return
+}
+
+function meta_pizza_debug() {
+	return {
+		description: "toggle pizzaface's pathfinding grid overlay",
+		arguments: [],
+		suggestions: [],
+		argumentDescriptions: [],
+		hidden: false,
+		deferred: false
+	}
+}

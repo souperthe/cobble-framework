@@ -1,7 +1,4 @@
-enum CellType {
-    SOLID,
-    SLOPE
-}
+
 
 /// @self obj_pizzaface
 function scr_pizza_grid_init()
@@ -12,6 +9,7 @@ function scr_pizza_grid_init()
     gridRoom = -1
     gridPath = path_add()
     gridRebuildTimer = gridRebuildTicks
+    gridBuiltTime = 0
     
     pathPoints = []
     pathIndex = 0
@@ -177,11 +175,15 @@ function scr_pizza_grid_build()
     
     grid = mp_grid_create(0, 0, cellsX, cellsY, gridCell, gridCell)
     gridRoom = room
+    gridBuiltTime = current_time
     pathPoints = []
     
     with obj_solid
     {
         if scr_pizza_grid_passable(object_index)
+            continue;
+        
+        if bbox_right <= bbox_left || bbox_bottom <= bbox_top
             continue;
         
         scr_pizza_grid_add(other.grid, other.gridCell, CellType.SOLID, id)
@@ -191,5 +193,113 @@ function scr_pizza_grid_build()
     with obj_slope
         scr_pizza_grid_add(other.grid, other.gridCell, CellType.SLOPE, id)
     
+    scr_pizza_grid_add_streamed()
+    return
+}
+
+
+/// @self obj_pizzaface
+function scr_pizza_grid_add_streamed()
+{
+    if !instance_exists(obj_streaming)
+        return;
+    
+    if obj_streaming.streamRoom != room
+        return;
+    
+    var sleeping = obj_streaming.streamSleeping
+    var sleepingLength = array_length(sleeping)
+    
+    for (var index = 0; index < sleepingLength; index++)
+    {
+        var entry = sleeping[index]
+        var objectIndex = entry.objectIndex
+        
+        if instance_exists(entry.instance)
+            continue
+        
+        if entry.right <= entry.left || entry.bottom <= entry.top
+            continue
+        var type = undefined
+        
+        if objectIndex == obj_slope || object_is_ancestor(objectIndex, obj_slope)
+            type = CellType.SLOPE
+        else if (objectIndex == obj_solid || object_is_ancestor(objectIndex, obj_solid)) && !scr_pizza_grid_passable(objectIndex)
+            type = CellType.SOLID
+        
+        if type == undefined
+            continue
+        
+        var proxy = {
+            bbox_left : entry.left,
+            bbox_top : entry.top,
+            bbox_right : entry.right,
+            bbox_bottom : entry.bottom,
+            image_xscale : entry.scaleX
+        }
+        
+        scr_pizza_grid_add(grid, gridCell, type, proxy)
+        continue
+    }
+    
+    return
+}
+
+/// @self obj_pizzaface
+function scr_pizza_debug_draw()
+{
+    if !variable_global_exists("pizzaDebug") || !global.pizzaDebug
+        return;
+    
+    if grid == -1
+        return;
+    
+    var camera = view_camera[0]
+    var viewLeft = camera_get_view_x(camera)
+    var viewTop = camera_get_view_y(camera)
+    var viewRight = viewLeft + camera_get_view_width(camera)
+    var viewBottom = viewTop + camera_get_view_height(camera)
+    
+    var cellLeft = max(0, floor(viewLeft / gridCell))
+    var cellTop = max(0, floor(viewTop / gridCell))
+    var cellRight = min(ceil(room_width / gridCell) - 1, floor(viewRight / gridCell))
+    var cellBottom = min(ceil(room_height / gridCell) - 1, floor(viewBottom / gridCell))
+    
+    draw_set_alpha(0.35)
+    draw_set_color(c_red)
+    
+    for (var cellX = cellLeft; cellX <= cellRight; cellX++)
+    {
+        for (var cellY = cellTop; cellY <= cellBottom; cellY++)
+        {
+            if mp_grid_get_cell(grid, cellX, cellY) != -1
+                continue
+            
+            var left = cellX * gridCell
+            var top = cellY * gridCell
+            draw_rectangle(left, top, left + gridCell - 1, top + gridCell - 1, false)
+            continue
+        }
+        
+        continue
+    }
+    
+    draw_set_alpha(1)
+    draw_set_color(c_yellow)
+    
+    var pointCount = array_length(pathPoints) div 2
+    
+    for (var index = 0; index < pointCount - 1; index++)
+        draw_line_width(pathPoints[index * 2], pathPoints[index * 2 + 1], pathPoints[index * 2 + 2], pathPoints[index * 2 + 3], 2)
+    
+    draw_set_color(c_lime)
+    draw_rectangle(x - bodyHalf, y - bodyHalf, x + bodyHalf, y + bodyHalf, true)
+    
+    draw_set_color(c_white)
+    draw_set_halign(fa_center)
+    draw_set_valign(fa_bottom)
+    draw_text(x, y - 90, string("state {0}  los {1}  following {2}  timer {3}", state, losBlockedTicks, following, stateTimer))
+    draw_set_halign(fa_left)
+    draw_set_valign(fa_top)
     return
 }

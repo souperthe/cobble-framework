@@ -120,6 +120,21 @@ function scr_enums()
         CENTER,
         LEFT
     }
+    
+    
+    enum PizzaStates {
+        INTRO,
+        DOOR,
+        CHASE,
+        PHASEWINDUP,
+        PHASING
+    }
+    
+    enum CellType {
+        SOLID,
+        SLOPE
+    }
+
 
     return;
 }

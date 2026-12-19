@@ -47,6 +47,13 @@ for (var index = array_length(streamSleeping) - 1; index >= 0; index--)
 {
     var entry = streamSleeping[index]
     
+    if instance_exists(entry.instance)
+    {
+        struct_remove(streamLookup, entry.key)
+        array_delete(streamSleeping, index, 1)
+        continue
+    }
+    
     if entry.right < activeLeft || entry.left > activeRight || entry.bottom < activeTop || entry.top > activeBottom
         continue
     
