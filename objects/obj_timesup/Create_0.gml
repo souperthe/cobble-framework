@@ -16,6 +16,7 @@ with obj_player
 soundDroning = super_sound_oneshot_global(sfx_timesup_droning)
 obj_music.musicPlay(mu_timesup, false, 0, false)
 obj_camera.shake(20, 0.5)
+obj_camera.lock = true
 
 
 landed = function()
