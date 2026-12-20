@@ -5,7 +5,8 @@ function scr_apply_volume()
     var volumeSound = global.volumeMaster * global.volumeSound
     
     
-    audio_group_set_gain(audiogroup_music, volumeMusic)
+    global.busMusic.gain = volumeMusic
+    
     audio_group_set_gain(audiogroup_sfx, volumeSound)
 
     return
