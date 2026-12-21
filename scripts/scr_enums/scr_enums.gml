@@ -60,6 +60,7 @@ function scr_enums()
         SCREAM,
         THROWN,
         CHASE,
+        CHARGE,
         ATTACK,
         ESCAPESPAWN,
     }
