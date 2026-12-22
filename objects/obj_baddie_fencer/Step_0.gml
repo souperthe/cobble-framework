@@ -33,7 +33,7 @@ if ((player.x > (x - 400) && player.x < (x + 400)) && (y <= (player.y + 60) && y
     {
         if (stateCurrent == BaddieStates.WALK && charging == false)
         {
-            super_sound_oneshot_emitter(emitter, sfx_swing)
+            super_sound_oneshot_emitter(emitter, sfx_charge)
             
             scr_baddie_hurtbox(30, 22, 25)
             

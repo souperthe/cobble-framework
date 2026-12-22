@@ -26,6 +26,7 @@ function scr_baddie_create()
     spriteGrabbed = spr_baddie
     spriteScared = spr_baddie
     spriteRage = spr_baddie
+    spriteThrow = spr_baddie
     
     onScreen = false
     
@@ -54,6 +55,10 @@ function scr_baddie_create()
     ragehitbox = false
     ragedash = 0
     ragecooldown = 0
+    
+    bombreset = 0
+    resetTimer = 0
+    throwFrame = 0
     
     invincibleTimer = 0
     
@@ -118,8 +123,11 @@ function scr_baddie_step()
     
     invincibleTimer--
     
-    if (ragebuffer > 0)
-    ragebuffer--;
+    ragebuffer--
+    
+    bombreset--
+    
+    ragecooldown--
     
     if !instance_exists(boundingBox)
         scr_baddie_create_bounding_box()
