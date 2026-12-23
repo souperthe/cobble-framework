@@ -1,0 +1,26 @@
+{
+  "$GMSound":"v2",
+  "%Name":"sfx_slipnslideend3",
+  "audioGroupId":{
+    "name":"audiogroup_sfx",
+    "path":"audiogroups/audiogroup_sfx",
+  },
+  "bitDepth":1,
+  "channelFormat":0,
+  "compression":0,
+  "compressionQuality":4,
+  "conversionMode":0,
+  "duration":2.3186848,
+  "exportDir":"",
+  "name":"sfx_slipnslideend3",
+  "parent":{
+    "name":"SlipEnd",
+    "path":"folders/Sound/SFX/Player/Slip/SlipEnd.yy",
+  },
+  "preload":false,
+  "resourceType":"GMSound",
+  "resourceVersion":"2.0",
+  "sampleRate":44100,
+  "soundFile":"sfx_slipnslideend3.ogg",
+  "volume":1.0,
+}

@@ -12,13 +12,16 @@ function scr_player_can_break_destructible(horizontal, directionY)
         PlayerStates.CHAINSAWDASH,
         PlayerStates.CHAINSAWJUMP,
         PlayerStates.CHAINSAWNORMAL,
-        PlayerStates.CHAINSAWATTACK
+        PlayerStates.CHAINSAWATTACK,
+        PlayerStates.TUMBLE,
+        PlayerStates.SLIPBANAN
     ]
     static verticalStates = [
         PlayerStates.SJUMP,
         PlayerStates.WALLCLIMB,
         PlayerStates.FREEFALL,
-        PlayerStates.PILEDRIVER
+        PlayerStates.PILEDRIVER,
+        PlayerStates.SLIPBANAN
     ]
     
     if stateCurrentEnum == PlayerStates.NOCLIP || stateCurrentEnum == PlayerStates.TRICKJUMP || sprite_index == spriteGet("dive")
@@ -40,7 +43,7 @@ function scr_player_can_break_destructible(horizontal, directionY)
 /// @returns {Bool}
 function scr_player_can_break_ratblock()
 {
-    static ratStates = [PlayerStates.CHAINSAWDASH, PlayerStates.CHAINSAWATTACK, PlayerStates.NOCLIP]
+    static ratStates = [PlayerStates.CHAINSAWDASH, PlayerStates.CHAINSAWATTACK, PlayerStates.TUMBLE, PlayerStates.NOCLIP]
     
     return array_contains(ratStates, stateCurrentEnum);
 }

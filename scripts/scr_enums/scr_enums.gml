@@ -7,6 +7,7 @@ function scr_enums()
         JUMP,
         CLIMB,
         SUPLEXDASH,
+        TUMBLE,
         MACHROLL,
         MACHSLIDE,
         MACH2,

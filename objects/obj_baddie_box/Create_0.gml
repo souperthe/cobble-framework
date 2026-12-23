@@ -1,6 +1,7 @@
 baddieInstance = obj_baddie;
 playerInstaKillStates = [
     PlayerStates.MACH3, 
+    PlayerStates.SLIPBANAN,
     PlayerStates.FREEFALL, 
     PlayerStates.SJUMP, 
     PlayerStates.PILEDRIVER, 

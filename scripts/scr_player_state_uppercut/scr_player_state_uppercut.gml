@@ -33,21 +33,21 @@ function scr_player_state_uppercut_step()
         sprite_index = spriteGet("breakdanceuppercutend")
     
     if move != 0
-        velocityX = approach(velocityX, move * moveSpeed, 0.4)
+        velocityX = approach(velocityX, move * moveSpeed, 0.5)
     else
-        velocityX = approach(velocityX, 0, 0.2)
-    //
-    //if check_input("attack", false)
-    //{
-        //
-        //if move != 0
-            //scaleX = move
-        //
-        //stateSwitch(PlayerStates.SUPLEXDASH)
-        //uppercutAllow = false
-        //return
-    //}
-    //
+        velocityX = approach(velocityX, 0, 0.5)
+    
+    if check_input("attack", false)
+    {
+        
+        if move != 0
+            scaleX = move
+        
+        stateSwitch(PlayerStates.SUPLEXDASH)
+        uppercutAllow = false
+        return
+    }
+    
     if grounded && velocityY >= 0
     {
         

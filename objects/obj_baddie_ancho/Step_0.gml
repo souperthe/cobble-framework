@@ -12,8 +12,8 @@ if (stateCurrent == BaddieStates.KNOCKED)
 else 
 	grav = 0
 
-if stateCurrent != BaddieStates.CHARGE
-    scr_baddie_scream_check()
+
+
 
 if (sprite_index == spr_ancho_chargestart && is_sprite_finished())
 {
@@ -35,7 +35,7 @@ if ((player.x > (x - 400) && player.x < (x + 400)) && (y <= (player.y + 60) && y
         if (x != player.x)
             scaleX = -sign(x - player.x)
         
-        ragebuffer = 200
+        ragebuffer = 300
         image_index = 0
         image_speed = 0.5
         
@@ -60,5 +60,5 @@ if (stateCurrent == BaddieStates.KNOCKED || stateCurrent == BaddieStates.WALK)
 if (stateCurrent == BaddieStates.SCREAM && sprite_index == spriteScared)
     velocityY = 0
 
-if (stateCurrent == BaddieStates.CHARGE)
+if (stateCurrent == BaddieStates.CHARGE && sprite_index == spr_ancho_charge)
     scr_baddie_hurtbox(30, 22, 25)

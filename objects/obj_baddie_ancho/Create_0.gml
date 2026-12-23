@@ -32,7 +32,6 @@ stateLibrary[BaddieStates.CHARGE] = function()
 
 stateLibrary[BaddieStates.RAGE] = function()
     {
-        trace("rage start")
         velocityX = 0
         
         if (sprite_index == spr_ancho_rage1)
@@ -61,4 +60,14 @@ stateLibrary[BaddieStates.RAGE] = function()
             image_speed = 0.3
             sprite_index = spr_ancho
         }
+    }
+
+stateLibrary[BaddieStates.WALK] = function()
+    {
+       sprite_index = spriteWalk
+    
+        if scr_baddie_scream_check()
+            return
+        
+        return
     }
