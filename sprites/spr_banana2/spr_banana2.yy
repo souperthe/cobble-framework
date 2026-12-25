@@ -25,8 +25,8 @@
   "nineSlice":null,
   "origin":4,
   "parent":{
-    "name":"LevelStructure",
-    "path":"folders/Sprites/LevelStructure.yy",
+    "name":"Banana",
+    "path":"folders/Sprites/LevelStructure/Banana.yy",
   },
   "preMultiplyAlpha":false,
   "resourceType":"GMSprite",

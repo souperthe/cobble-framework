@@ -12,8 +12,8 @@
   "name":"obj_slipnslide",
   "overriddenProperties":[],
   "parent":{
-    "name":"LevelStructure",
-    "path":"folders/Objects/LevelStructure.yy",
+    "name":"Banana",
+    "path":"folders/Objects/LevelStructure/Banana.yy",
   },
   "parentObjectId":{
     "name":"obj_rigid_body",

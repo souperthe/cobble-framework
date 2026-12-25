@@ -11,11 +11,8 @@ else
 if image_alpha != 1
     exit
 
-if (abs(distance_to_object(obj_player)) < 25 && !place_meeting(x, y, obj_destructible))
+if (abs(distance_to_object(obj_player)) < 25 && !place_meeting(x, y, obj_destructible) && image_alpha == 1)
 {
-    if (!floatToward)
-        instance_create_depth(0, 0, depth, obj_ghostcollectibles)
-    
     floatToward = true
 }
 

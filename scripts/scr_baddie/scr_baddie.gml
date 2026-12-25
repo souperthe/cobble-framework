@@ -56,10 +56,6 @@ function scr_baddie_create()
     ragedash = 0
     ragecooldown = 0
     
-    bombreset = 0
-    resetTimer = 0
-    throwFrame = 0
-    
     invincibleTimer = 0
     
     thrownX = 0
@@ -124,8 +120,6 @@ function scr_baddie_step()
     invincibleTimer--
     
     ragebuffer--
-    
-    bombreset--
     
     ragecooldown--
     

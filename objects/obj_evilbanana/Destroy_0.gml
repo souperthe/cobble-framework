@@ -1,0 +1,1 @@
+scr_effect_create("genericpoof", x, y)
