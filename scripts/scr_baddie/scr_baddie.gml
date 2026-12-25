@@ -25,6 +25,8 @@ function scr_baddie_create()
     spriteWalk = spr_baddie
     spriteGrabbed = spr_baddie
     spriteScared = spr_baddie
+    spriteRage = spr_baddie
+    spriteThrow = spr_baddie
     
     onScreen = false
     
@@ -48,6 +50,11 @@ function scr_baddie_create()
     screamTimer = 0
     
     knockedTimer = 0
+    
+    ragebuffer = 0
+    ragehitbox = false
+    ragedash = 0
+    ragecooldown = 0
     
     invincibleTimer = 0
     
@@ -111,6 +118,10 @@ function scr_baddie_step()
     bumpScaleY = lerp(bumpScaleY, bumpScaleYTarget, alpha)
     
     invincibleTimer--
+    
+    ragebuffer--
+    
+    ragecooldown--
     
     if !instance_exists(boundingBox)
         scr_baddie_create_bounding_box()

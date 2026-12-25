@@ -7,6 +7,7 @@ function scr_enums()
         JUMP,
         CLIMB,
         SUPLEXDASH,
+        TUMBLE,
         MACHROLL,
         MACHSLIDE,
         MACH2,
@@ -60,6 +61,7 @@ function scr_enums()
         SCREAM,
         THROWN,
         CHASE,
+        CHARGE,
         ATTACK,
         ESCAPESPAWN,
     }

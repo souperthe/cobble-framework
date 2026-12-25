@@ -17,4 +17,4 @@ collectAmount = 10
 collectExpression = undefined
 
 floatSpeed = 5
-floatToward = -1;
+floatToward = false;

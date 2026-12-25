@@ -1,0 +1,26 @@
+{
+  "$GMSound":"v2",
+  "%Name":"sfx_slipnslide5",
+  "audioGroupId":{
+    "name":"audiogroup_sfx",
+    "path":"audiogroups/audiogroup_sfx",
+  },
+  "bitDepth":1,
+  "channelFormat":0,
+  "compression":0,
+  "compressionQuality":4,
+  "conversionMode":0,
+  "duration":1.0440136,
+  "exportDir":"",
+  "name":"sfx_slipnslide5",
+  "parent":{
+    "name":"SlipHitWall",
+    "path":"folders/Sound/SFX/Player/Slip/SlipHitWall.yy",
+  },
+  "preload":false,
+  "resourceType":"GMSound",
+  "resourceVersion":"2.0",
+  "sampleRate":44100,
+  "soundFile":"sfx_slipnslide5.ogg",
+  "volume":1.0,
+}

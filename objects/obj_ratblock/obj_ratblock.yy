@@ -12,8 +12,8 @@
   "name":"obj_ratblock",
   "overriddenProperties":[],
   "parent":{
-    "name":"LevelStructure",
-    "path":"folders/Objects/LevelStructure.yy",
+    "name":"RatBlock",
+    "path":"folders/Objects/LevelStructure/RatBlock.yy",
   },
   "parentObjectId":{
     "name":"obj_solid",
